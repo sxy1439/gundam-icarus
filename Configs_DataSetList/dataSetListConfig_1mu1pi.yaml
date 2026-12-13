@@ -1,0 +1,284 @@
+- name: "ICARUSNuMI_1mu1pi"
+
+  isEnabled: true
+
+  #selectedDataEntry: "FakeDataFromMC"
+  selectedDataEntry: "IncreasedQEEvents"
+
+  showSelectedEventCount: true
+
+  mc:
+    tree: "selected_tree_TClonesArrays/SelectedEvents_multisigmaSystTree"
+    filePathList:
+      - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+    # - MC POT: 1.0900766e+21
+    # - POT to normalize: 2.500616E+20
+    # - Flux weight
+    #   - Is CosmicSlice (Category==11), applying 0.71202822; avergae flux weight
+    #   - If not, i.e., neutrino-matched slice, apply flux weight, "CVWgt"
+    #nominalWeightFormula: "(Category == 11 ? 0.71202822 : CVWgt) * 2.500616E+20/1.0900766e+21"  # from Jack's example
+    #nominalWeightFormula: "(1.)"
+    nominalWeightFormula: "FluxCVWeight"
+
+  data:
+    # data from the same MC
+    - name: "FakeDataFromMC"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_multisigmaSystTree"
+      #nominalWeightFormula: "(Category == 11 ? 0.71202822 : CVWgt) * 2.500616E+20/1.0900766e+21"
+      #nominalWeightFormula: "(1.)"
+      nominalWeightFormula: "FluxCVWeight"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+
+    - name: "LowQ2SuppressionFD"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_multisigmaSystTree"
+      nominalWeightFormula: "FluxCVWeight*LowQ2Suppression[0].Eval(1.0)"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+
+    - name: "LQCDZExpFitFD"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_multisigmaSystTree"
+      nominalWeightFormula: "FluxCVWeight*LQCDZExpFit_correction"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_fdt_gundam_trees_newbdt_09costhmupicut_allsyst_fullstat.root"
+
+    - name: "MINERvAZExpFitFD"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_multisigmaSystTree"
+      nominalWeightFormula: "FluxCVWeight*MINERvAZExpFit_correction"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_fdt_gundam_trees_newbdt_09costhmupicut_allsyst_fullstat.root"
+
+    - name: "ScaledLowerPmu1"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_multisigmaSystTree"
+      #nominalWeightFormula: "((IsSignal==1 && RecoMuMom < 0.6) ? 1.25 : 1.0)*FluxCVWeight"
+      nominalWeightFormula: "(RecoMuMom < 0.6 ? 1.25 : 1.0)*FluxCVWeight"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+
+    - name: "ScaledLowerPmu2"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_multisigmaSystTree"
+      #nominalWeightFormula: "((IsSignal==1 && RecoMuMom < 0.5) ? 1.25 : 1.0)*FluxCVWeight"
+      nominalWeightFormula: "(RecoMuMom < 0.5 ? 1.2 : 1.0)*FluxCVWeight"
+      #nominalWeightFormula: "((RecoMuMom > 0.4 && RecoMuMom < 0.5) ? 1.25 : 1.0)*FluxCVWeight"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+
+    - name: "IncreasedDISEvents"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_multisigmaSystTree"
+      nominalWeightFormula: "(SampleIntModes == 3 ? 1.3 : 1.0)*FluxCVWeight"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+
+    - name: "DecreasedRESEvents"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_multisigmaSystTree"
+      nominalWeightFormula: "(SampleIntModes == 2 ? 0.7 : 1.0)*FluxCVWeight"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+
+    - name: "IncreasedRESEvents"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_multisigmaSystTree"
+      nominalWeightFormula: "(SampleIntModes == 2 ? 1.5 : 1.0)*FluxCVWeight"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+
+    - name: "IncreasedQEEvents"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_multisigmaSystTree"
+      nominalWeightFormula: "(SampleIntModes == 1 ? 1.3 : 1.0)*FluxCVWeight"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+
+    - name: "IncRESDecDISSameTotEvents"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_multisigmaSystTree"
+      nominalWeightFormula: "(SampleIntModes == 2 ? 1.2 : (SampleIntModes == 3 ? 0.5398619538218024 : 1.0))*FluxCVWeight"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+
+    - name: "IncQEDecRESSameTotEvents"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_multisigmaSystTree"
+      nominalWeightFormula: "(SampleIntModes == 1 ? 1.8 : (SampleIntModes == 2 ? 0.8584519292639354 : 1.0))*FluxCVWeight"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+    
+
+
+- name: "ICARUSNuMI_1mu1pi_SB1muNp"
+
+  isEnabled: true
+  selectedDataEntry: "IncreasedQEEventsSB1"
+  showSelectedEventCount: true
+
+  mc:
+    tree: "selected_tree_TClonesArrays/SelectedEvents_sbccnp0pi_multisigmaSystTree"
+    filePathList:
+      - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+    #nominalWeightFormula: "(1.)"
+    nominalWeightFormula: "FluxCVWeight"
+
+  data:
+    - name: "FakeDataFromSBNp0piMC"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_sbccnp0pi_multisigmaSystTree"
+      #nominalWeightFormula: "(1.)"
+      nominalWeightFormula: "FluxCVWeight"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+  
+    - name: "LowQ2SuppressionFDSB1"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_sbccnp0pi_multisigmaSystTree"
+      nominalWeightFormula: "FluxCVWeight*LowQ2Suppression[0].Eval(1.0)"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+
+    - name: "LQCDZExpFitFDSB1"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_sbccnp0pi_multisigmaSystTree"
+      nominalWeightFormula: "FluxCVWeight*LQCDZExpFit_correction"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_fdt_gundam_trees_newbdt_09costhmupicut_allsyst_fullstat.root"
+
+    - name: "MINERvAZExpFitFDSB1"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_sbccnp0pi_multisigmaSystTree"
+      nominalWeightFormula: "FluxCVWeight*MINERvAZExpFit_correction"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_fdt_gundam_trees_newbdt_09costhmupicut_allsyst_fullstat.root"
+
+    - name: "ScaledLowerPmu1SB1"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_sbccnp0pi_multisigmaSystTree"
+      nominalWeightFormula: "(RecoMuMom < 0.6 ? 1.25 : 1.0)*FluxCVWeight"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+
+    - name: "ScaledLowerPmu2SB1"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_sbccnp0pi_multisigmaSystTree"
+      nominalWeightFormula: "(RecoMuMom < 0.5 ? 1.2 : 1.0)*FluxCVWeight"
+      #nominalWeightFormula: "((RecoMuMom > 0.4 && RecoMuMom < 0.5) ? 1.25 : 1.0)*FluxCVWeight"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"    
+
+    - name: "IncreasedDISEventsSB1"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_sbccnp0pi_multisigmaSystTree"
+      nominalWeightFormula: "(SampleIntModes == 3 ? 1.3 : 1.0)*FluxCVWeight"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+
+    - name: "DecreasedRESEventsSB1"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_sbccnp0pi_multisigmaSystTree"
+      nominalWeightFormula: "(SampleIntModes == 2 ? 0.7 : 1.0)*FluxCVWeight"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+
+    - name: "IncreasedRESEventsSB1"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_sbccnp0pi_multisigmaSystTree"
+      nominalWeightFormula: "(SampleIntModes == 2 ? 1.5 : 1.0)*FluxCVWeight"
+      filePathList:
+       - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+
+    - name: "IncreasedQEEventsSB1"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_sbccnp0pi_multisigmaSystTree"
+      nominalWeightFormula: "(SampleIntModes == 1 ? 1.3 : 1.0)*FluxCVWeight"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+
+    - name: "IncRESDecDISSameTotEventsSB1"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_sbccnp0pi_multisigmaSystTree"
+      nominalWeightFormula: "(SampleIntModes == 2 ? 1.2 : (SampleIntModes == 3 ? 0.5398619538218024 : 1.0))*FluxCVWeight"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+
+    - name: "IncQEDecRESSameTotEventsSB1"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_sbccnp0pi_multisigmaSystTree"
+      nominalWeightFormula: "(SampleIntModes == 1 ? 1.8 : (SampleIntModes == 2 ? 0.8584519292639354 : 1.0))*FluxCVWeight"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+
+
+
+- name: "ICARUSNuMI_1mu1pi_SBCCOther"
+
+  isEnabled: true
+  selectedDataEntry: "IncreasedQEEventsSB2"
+  showSelectedEventCount: true
+
+  mc:
+    tree: "selected_tree_TClonesArrays/SelectedEvents_sbccother_multisigmaSystTree"
+    filePathList:
+      - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+    #nominalWeightFormula: "(1.)"
+    nominalWeightFormula: "FluxCVWeight"
+
+  data:
+    - name: "FakeDataFromSBOtherMC"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_sbccother_multisigmaSystTree"
+      #nominalWeightFormula: "(1.)"
+      nominalWeightFormula: "FluxCVWeight"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+
+    - name: "LowQ2SuppressionFDSB2"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_sbccother_multisigmaSystTree"
+      nominalWeightFormula: "FluxCVWeight*LowQ2Suppression[0].Eval(1.0)"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+ 
+    - name: "LQCDZExpFitFDSB2"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_sbccother_multisigmaSystTree"
+      nominalWeightFormula: "FluxCVWeight*LQCDZExpFit_correction"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_fdt_gundam_trees_newbdt_09costhmupicut_allsyst_fullstat.root"
+      
+    - name: "MINERvAZExpFitFDSB2"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_sbccother_multisigmaSystTree"
+      nominalWeightFormula: "FluxCVWeight*MINERvAZExpFit_correction"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_fdt_gundam_trees_newbdt_09costhmupicut_allsyst_fullstat.root"
+
+    - name: "ScaledLowerPmu1SB2"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_sbccother_multisigmaSystTree"
+      nominalWeightFormula: "(RecoMuMom < 0.6 ? 1.25 : 1.0)*FluxCVWeight"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+
+    - name: "ScaledLowerPmu2SB2"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_sbccother_multisigmaSystTree"
+      nominalWeightFormula: "(RecoMuMom < 0.5 ? 1.2 : 1.0)*FluxCVWeight"
+      #nominalWeightFormula: "((RecoMuMom > 0.4 && RecoMuMom < 0.5) ? 1.25 : 1.0)*FluxCVWeight"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+
+    - name: "IncreasedDISEventsSB2"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_sbccother_multisigmaSystTree"
+      nominalWeightFormula: "(SampleIntModes == 3 ? 1.3 : 1.0)*FluxCVWeight"
+      filePathList:
+       - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+
+    - name: "DecreasedRESEventsSB2"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_sbccother_multisigmaSystTree"
+      nominalWeightFormula: "(SampleIntModes == 2 ? 0.7 : 1.0)*FluxCVWeight"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+
+    - name: "IncreasedRESEventsSB2"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_sbccother_multisigmaSystTree"
+      nominalWeightFormula: "(SampleIntModes == 2 ? 1.5 : 1.0)*FluxCVWeight"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+
+    - name: "IncreasedQEEventsSB2"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_sbccother_multisigmaSystTree"
+      nominalWeightFormula: "(SampleIntModes == 1 ? 1.3 : 1.0)*FluxCVWeight"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+
+    - name: "IncRESDecDISSameTotEventsSB2"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_sbccother_multisigmaSystTree"
+      nominalWeightFormula: "(SampleIntModes == 2 ? 1.2 : (SampleIntModes == 3 ? 0.5398619538218024 : 1.0))*FluxCVWeight"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+
+    - name: "IncQEDecRESSameTotEventsSB2"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_sbccother_multisigmaSystTree"
+      nominalWeightFormula: "(SampleIntModes == 1 ? 1.8 : (SampleIntModes == 2 ? 0.8584519292639354 : 1.0))*FluxCVWeight"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+
+
+
+

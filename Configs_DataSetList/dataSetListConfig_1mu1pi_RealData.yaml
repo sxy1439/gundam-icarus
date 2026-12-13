@@ -1,0 +1,71 @@
+- name: "ICARUSNuMI_1mu1pi"
+
+  isEnabled: true
+  selectedDataEntry: "FakeDataFromMC"
+  showSelectedEventCount: true
+ 
+  # Input file in MC block here contains - MC CV + Rock + Beam-off sample
+  # This file is a copy of "1pio_optvars_fullprediction_gundam_trees_newbdt_09costhmupicut_allsyst_fullstat.root" 
+  # and file in data block is a copy of "1pio_optvars_data_gundam_trees_newbdt_09costhmupicut_allsyst_fullstat.root" 
+
+  mc:
+    tree: "selected_tree_TClonesArrays/SelectedEvents_multisigmaSystTree"
+    filePathList:
+      - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+    # - MC POT: CV sample = 2.1858573e+20; CV+Rock+Beam-off = 2.3565609e+20
+    # - POT to normalize: 2.26724e+19
+    nominalWeightFormula: "(IsData ? (495993.0/571993.0) : IsRockSample ? ((FluxCVWeight*GENIEhA2025Weight)*(2.26724e+19/1.7070355e+19)) : ((FluxCVWeight*GENIEhA2025Weight)*(2.26724e+19/2.1858573e+20)) )"
+    #nominalWeightFormula: "(IsData ? (495993.0/571993.0) : IsRockSample ? ((FluxCVWeight)*(2.26724e+19/1.7068869e+19)) : ((FluxCVWeight)*(2.26724e+19/2.1858573e+20)) )"
+
+  data:
+    - name: "FakeDataFromMC"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_multisigmaSystTree"
+      nominalWeightFormula: "(1.0)"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_data_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+
+
+- name: "ICARUSNuMI_1mu1pi_SB1muNp"
+
+  isEnabled: true
+  selectedDataEntry: "FakeDataFromSBNp0piMC"
+  showSelectedEventCount: true
+
+  mc:
+    tree: "selected_tree_TClonesArrays/SelectedEvents_sbccnp0pi_multisigmaSystTree"
+    filePathList:
+      - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+    nominalWeightFormula: "(IsData ? (495993.0/571993.0) : IsRockSample ? ((FluxCVWeight*GENIEhA2025Weight)*(2.26724e+19/1.7070355e+19)) : ((FluxCVWeight*GENIEhA2025Weight)*(2.26724e+19/2.1858573e+20)) )"
+    #nominalWeightFormula: "(IsData ? (495993.0/571993.0) : IsRockSample ? ((FluxCVWeight)*(2.26724e+19/1.7068869e+19)) : ((FluxCVWeight)*(2.26724e+19/2.1858573e+20)) )"
+
+  data:
+    - name: "FakeDataFromSBNp0piMC"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_sbccnp0pi_multisigmaSystTree"
+      nominalWeightFormula: "(1.0)"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_data_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+
+
+- name: "ICARUSNuMI_1mu1pi_SBCCOther"
+
+  isEnabled: true
+  selectedDataEntry: "FakeDataFromSBOtherMC"
+  showSelectedEventCount: true
+
+  mc:
+    tree: "selected_tree_TClonesArrays/SelectedEvents_sbccother_multisigmaSystTree"
+    filePathList:
+      - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+    nominalWeightFormula: "(IsData ? (495993.0/571993.0) : IsRockSample ? ((FluxCVWeight*GENIEhA2025Weight)*(2.26724e+19/1.7070355e+19)) : ((FluxCVWeight*GENIEhA2025Weight)*(2.26724e+19/2.1858573e+20)) )"
+    #nominalWeightFormula: "(IsData ? (495993.0/571993.0) : IsRockSample ? ((FluxCVWeight)*(2.26724e+19/1.7068869e+19)) : ((FluxCVWeight)*(2.26724e+19/2.1858573e+20)) )"
+
+  data:
+    - name: "FakeDataFromSBOtherMC"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_sbccother_multisigmaSystTree"
+      nominalWeightFormula: "(1.0)"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_data_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+
+
+
+

@@ -1,0 +1,13 @@
+- name: "ICARUSNuMI_1mu1pi_true"
+
+  mc:
+
+    tree: "truth_tree_TClonesArrays/TruthEvents_multisigmaSystTree"
+      #tree: "truth_tree/TruthEvents_multisigmaSystTree"
+    filePathList:
+      - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+      #- "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/test.root"
+    #nominalWeightFormula: "CVWgt"
+    #nominalWeightFormula: "(1.)"
+    nominalWeightFormula: "FluxCVWeight*GENIEhA2025Weight"
+

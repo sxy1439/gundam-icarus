@@ -1,0 +1,15 @@
+fitSampleList:
+  - name: "signal_RecoMuonCosth"
+    isEnabled: true
+    binning: "${GUNDAM_CONFIG_DIR}/binnings/binning_RecoMuonCosth.txt"
+    #selectionCuts: "IsSignal==1"
+    #selectionCuts: "SampleIntModes != 3"  # temporary for mock test -- int mode==2 is RES
+    dataSets: ["ICARUSNuMI_1mu1pi"]
+  - name: "1muNpsideband_RecoMuonCosth"
+    isEnabled: true
+    binning: "${GUNDAM_CONFIG_DIR}/binnings/binning_RecoMuonCosth.txt"
+    dataSets: ["ICARUSNuMI_1mu1pi_SB1muNp"]
+  - name: "Othersideband_RecoMuonCosth"
+    isEnabled: true
+    binning: "${GUNDAM_CONFIG_DIR}/binnings/binning_RecoMuonCosth.txt"
+    dataSets: ["ICARUSNuMI_1mu1pi_SBCCOther"]

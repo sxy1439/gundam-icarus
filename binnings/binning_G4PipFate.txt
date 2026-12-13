@@ -1,0 +1,7 @@
+variables: TrueNPiPG4 TrueNPiPG4 TrueLeadPiPMomG4 TrueLeadPiPMomG4
+0 1 0.0 0.2
+1 2 0.2 0.3
+1 2 0.3 0.4
+1 2 0.4 0.6
+1 2 0.6 999999999
+2 999999999 0.2 999999999

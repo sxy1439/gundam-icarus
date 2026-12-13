@@ -1,0 +1,475 @@
+- parameterName: "Beam_shift_x_p1mm"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "Beam_shift_x_p1mm"
+      applyCondition: "[IsData]==0"
+
+- parameterName: "Beam_shift_y_p1mm"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "Beam_shift_y_p1mm"
+      applyCondition: "[IsData]==0"
+
+- parameterName: "Beam_spot_1_7mm"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "Beam_spot_1_7mm"
+      applyCondition: "[IsData]==0"
+
+- parameterName: "Horn1_x_p3mm"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "Horn1_x_p3mm"
+      applyCondition: "[IsData]==0"
+
+- parameterName: "Horn1_y_p3mm"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "Horn1_y_p3mm"
+      applyCondition: "[IsData]==0"
+
+- parameterName: "Horn2_x_p3mm"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "Horn2_x_p3mm"
+      applyCondition: "[IsData]==0"
+
+- parameterName: "Horn2_y_p3mm"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "Horn2_y_p3mm"
+      applyCondition: "[IsData]==0"
+
+- parameterName: "Horn_p2kA"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "Horn_p2kA"
+      applyCondition: "[IsData]==0"
+
+- parameterName: "Horns_2mm_water"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "Horns_2mm_water"
+      applyCondition: "[IsData]==0"
+
+- parameterName: "Target_z_p7mm"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "Target_z_p7mm"
+      applyCondition: "[IsData]==0"
+
+- parameterName: "pca_0"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "pca_0"
+      applyCondition: "[IsData]==0"
+
+- parameterName: "pca_1"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "pca_1"
+      applyCondition: "[IsData]==0"
+
+- parameterName: "pca_2"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "pca_2"
+      applyCondition: "[IsData]==0"
+
+- parameterName: "pca_3"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "pca_3"
+      applyCondition: "[IsData]==0"
+
+- parameterName: "pca_4"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "pca_4"
+      applyCondition: "[IsData]==0"
+
+- parameterName: "pca_5"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "pca_5"
+      applyCondition: "[IsData]==0"
+
+- parameterName: "pca_6"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "pca_6"
+      applyCondition: "[IsData]==0"
+
+- parameterName: "pca_7"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "pca_7"
+      applyCondition: "[IsData]==0"
+
+- parameterName: "pca_8"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "pca_8"
+      applyCondition: "[IsData]==0"
+
+- parameterName: "pca_9"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "pca_9"
+      applyCondition: "[IsData]==0"
+
+- parameterName: "pca_10"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "pca_10"
+      applyCondition: "[IsData]==0"
+
+- parameterName: "pca_11"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "pca_11"
+      applyCondition: "[IsData]==0"
+
+- parameterName: "pca_12"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "pca_12"
+      applyCondition: "[IsData]==0"
+
+- parameterName: "pca_13"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "pca_13"
+      applyCondition: "[IsData]==0"
+
+- parameterName: "pca_14"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "pca_14"
+      applyCondition: "[IsData]==0"
+
+- parameterName: "Beam_shift_x_p1mm"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "Beam_shift_x_p1mm"
+      useMirrorDial: true
+      mirrorLowEdge: -1
+      mirrorHighEdge: 1
+      applyCondition: "[IsData]==0"
+
+- parameterName: "Beam_shift_y_p1mm"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "Beam_shift_y_p1mm"
+      useMirrorDial: true
+      mirrorLowEdge: -1
+      mirrorHighEdge: 1
+      applyCondition: "[IsData]==0"
+
+- parameterName: "Beam_spot_1_7mm"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "Beam_spot_1_7mm"
+      useMirrorDial: true
+      mirrorLowEdge: -1
+      mirrorHighEdge: 1
+      applyCondition: "[IsData]==0"
+
+- parameterName: "Horn1_x_p3mm"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "Horn1_x_p3mm"
+      useMirrorDial: true
+      mirrorLowEdge: -1
+      mirrorHighEdge: 1
+      applyCondition: "[IsData]==0"
+
+- parameterName: "Horn1_y_p3mm"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "Horn1_y_p3mm"
+      useMirrorDial: true
+      mirrorLowEdge: -1
+      mirrorHighEdge: 1
+      applyCondition: "[IsData]==0"
+
+- parameterName: "Horn2_x_p3mm"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "Horn2_x_p3mm"
+      useMirrorDial: true
+      mirrorLowEdge: -1
+      mirrorHighEdge: 1
+      applyCondition: "[IsData]==0"
+
+- parameterName: "Horn2_y_p3mm"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "Horn2_y_p3mm"
+      useMirrorDial: true
+      mirrorLowEdge: -1
+      mirrorHighEdge: 1
+      applyCondition: "[IsData]==0"
+
+- parameterName: "Horn_p2kA"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "Horn_p2kA"
+      useMirrorDial: true
+      mirrorLowEdge: -1
+      mirrorHighEdge: 1
+      applyCondition: "[IsData]==0"
+
+- parameterName: "Horns_2mm_water"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "Horns_2mm_water"
+      useMirrorDial: true
+      mirrorLowEdge: -1
+      mirrorHighEdge: 1
+      applyCondition: "[IsData]==0"
+
+- parameterName: "Target_z_p7mm"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "Target_z_p7mm"
+      useMirrorDial: true
+      mirrorLowEdge: -1
+      mirrorHighEdge: 1
+      applyCondition: "[IsData]==0"
+
+- parameterName: "pca_0"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "pca_0"
+      useMirrorDial: true
+      mirrorLowEdge: -1
+      mirrorHighEdge: 1
+      applyCondition: "[IsData]==0"
+
+- parameterName: "pca_1"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "pca_1"
+      useMirrorDial: true
+      mirrorLowEdge: -1
+      mirrorHighEdge: 1
+      applyCondition: "[IsData]==0"
+
+- parameterName: "pca_2"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "pca_2"
+      useMirrorDial: true
+      mirrorLowEdge: -1
+      mirrorHighEdge: 1
+      applyCondition: "[IsData]==0"
+
+- parameterName: "pca_3"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "pca_3"
+      useMirrorDial: true
+      mirrorLowEdge: -1
+      mirrorHighEdge: 1
+      applyCondition: "[IsData]==0"
+
+- parameterName: "pca_4"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "pca_4"
+      useMirrorDial: true
+      mirrorLowEdge: -1
+      mirrorHighEdge: 1
+      applyCondition: "[IsData]==0"
+
+- parameterName: "pca_5"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "pca_5"
+      useMirrorDial: true
+      mirrorLowEdge: -1
+      mirrorHighEdge: 1
+      applyCondition: "[IsData]==0"
+
+- parameterName: "pca_6"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "pca_6"
+      useMirrorDial: true
+      mirrorLowEdge: -1
+      mirrorHighEdge: 1
+      applyCondition: "[IsData]==0"
+
+- parameterName: "pca_7"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "pca_7"
+      useMirrorDial: true
+      mirrorLowEdge: -1
+      mirrorHighEdge: 1
+      applyCondition: "[IsData]==0"
+
+- parameterName: "pca_8"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "pca_8"
+      useMirrorDial: true
+      mirrorLowEdge: -1
+      mirrorHighEdge: 1
+      applyCondition: "[IsData]==0"
+
+- parameterName: "pca_9"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "pca_9"
+      useMirrorDial: true
+      mirrorLowEdge: -1
+      mirrorHighEdge: 1
+      applyCondition: "[IsData]==0"
+
+- parameterName: "pca_10"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "pca_10"
+      useMirrorDial: true
+      mirrorLowEdge: -1
+      mirrorHighEdge: 1
+      applyCondition: "[IsData]==0"
+
+- parameterName: "pca_11"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "pca_11"
+      useMirrorDial: true
+      mirrorLowEdge: -1
+      mirrorHighEdge: 1
+      applyCondition: "[IsData]==0"
+
+- parameterName: "pca_12"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "pca_12"
+      useMirrorDial: true
+      mirrorLowEdge: -1
+      mirrorHighEdge: 1
+      applyCondition: "[IsData]==0"
+
+- parameterName: "pca_13"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "pca_13"
+      useMirrorDial: true
+      mirrorLowEdge: -1
+      mirrorHighEdge: 1
+      applyCondition: "[IsData]==0"
+
+- parameterName: "pca_14"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "pca_14"
+      useMirrorDial: true
+      mirrorLowEdge: -1
+      mirrorHighEdge: 1
+      applyCondition: "[IsData]==0"
+

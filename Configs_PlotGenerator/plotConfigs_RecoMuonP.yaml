@@ -1,0 +1,26 @@
+varDictionnaries:
+  - name: "IsSignal"
+    dictionary:
+      - { value: 8, title: "In-time Cosmic", color: 921 } # kGray+1
+      - { value: 6, title: "Cosmic", color: 805 } # kMagenta
+      - { value: 7, title: "Other", color: 861 }
+      - { value: 5, title: "NuNC", color: 900 } # kRed
+      - { value: 4, title: "NuCCOther", color: 866 } # kRed
+      - { value: 3, title: "NuMuCCNp0pi", color: 842 } # kGreen+2
+      - { value: 2, title: "OOPS", color: 800 } # kOrange
+      - { value: 1, title: "Signal", color: 855 } # kOrange
+
+histogramsDefinition:
+  - varToPlot: "RecoMuMom"
+    splitVars: ["IsSignal"]
+    useSampleBinning: true
+    rescaleAsBinWidth: false
+    xTitle: "p_{#mu} (GeV/c)"
+    yTitle: "Slices"
+    xMax: 3.2
+
+canvasParameters:
+  height: 800
+  width: 1000
+  nbXplots: 1
+  nbYplots: 1

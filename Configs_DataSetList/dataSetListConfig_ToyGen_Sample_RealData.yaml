@@ -1,0 +1,14 @@
+- name: "ICARUSNuMI_1mu1pi"
+
+  mc:
+
+    tree: "selected_tree_TClonesArrays/SelectedEvents_multisigmaSystTree"
+    filePathList:
+       - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+    #nominalWeightFormula: "FluxCVWeight"
+    #nominalWeightFormula: "(1.)"
+    #nominalWeightFormula: "(IsData ? (495993.0/571993.0) : IsRockSample ? ((FluxCVWeight)*(2.26724e+19/1.7070355e+19)) : ((FluxCVWeight)*(2.26724e+19/2.1858573e+20)) )"
+    nominalWeightFormula: "(IsData ? (495993.0/571993.0) : IsRockSample ? ((FluxCVWeight)*(2.26724e+19/1.7068869e+19)) : ((FluxCVWeight)*(2.26724e+19/2.1858573e+20)) )"
+
+
+
