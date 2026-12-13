@@ -1,4 +1,6 @@
 backup_outputs
 gundam_fit_out_correlation_matrices.ipynb
-*.root
+configs_setup/pmu/FakeData/output_files
+configs_setup/pmu/RealData/output_files
+
 
