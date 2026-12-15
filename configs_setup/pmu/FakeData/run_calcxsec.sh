@@ -1,23 +1,23 @@
 
 CONFIGNAME="config_CalcXSec_FakeData_MuonP.yaml"
-ntoys=10000
+ntoys=100000
 
 #elements="with2SB_asimov"
-#elements="with2SB_asimov_statonly"
-#elements="with2SB_asimov_totminusFlux"
+elements="with2SB_asimov_statonly"
+#elements="with2SB_asimov_totminusMCStat"
 #elements="with2SB_noRESinSignal"
-elements="with2SB_IncreasedQEEvents1"
+#elements="with2SB_LowQ2SuppressionFD"
 
 inputfitterfilename="test_muonP_fit_${elements}.root"
-inputfitter="output_files/fitter/same_true_reco_bin/${inputfitterfilename}"
-#inputfitter="output_files/fitter/same_true_reco_bin/nofluxstddv_for_unconxsec/${inputfitterfilename}"
+#inputfitter="output_files/fitter/same_true_reco_bin/${inputfitterfilename}"
+inputfitter="output_files/fitter/same_true_reco_bin/nofluxstddv_for_unconxsec/${inputfitterfilename}"
 
 #outfilename="test_muonP_xsec_bfforclosure_${elements}.root"
 outfilename="test_muonP_xsec_${elements}.root"
 
 #outxsecfile="output_files/xsec/use_bf_for_closure/same_true_reco_bin/${outfilename}"
-outxsecfile="output_files/xsec/same_true_reco_bin/${outfilename}"
-#outxsecfile="output_files/xsec/same_true_reco_bin/nofluxstddv_for_unconxsec/${outfilename}"
+#outxsecfile="output_files/xsec/same_true_reco_bin/${outfilename}"
+outxsecfile="output_files/xsec/same_true_reco_bin/nofluxstddv_for_unconxsec/${outfilename}"
 
 
 #gundamCalcXsec -c ${CONFIGNAME} -f ${inputfitter} -o ${outxsecfile} -n ${ntoys} --use-bf-as-xsec
