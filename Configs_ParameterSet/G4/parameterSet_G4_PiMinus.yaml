@@ -18,8 +18,10 @@ useOnlyOneParameterPerEvent: true
 
 dialSetDefinitions:
   - name: G4 Piminus Fate dialSetDefinitions
+    #applyOnDataSets: ["ICARUSNuMI_1mu1pi", "ICARUSNuMI_1mu1pi_SB1muNp", "ICARUSNuMI_1mu1pi_SBCCOther"]
     applyOnDataSets: ["*"]
     parametersBinningPath: "${GUNDAM_CONFIG_DIR}/binnings/binning_G4PimFate.txt"
     printDialsSummary: true
     applyCondition: "[IsData]==0"
+
 

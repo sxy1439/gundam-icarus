@@ -132,8 +132,8 @@ void numuccsel_syst_prior_cov_tree_nonPCAZExp(std::string out_file, std::string 
   for(int i=0; i<NKnob; i++){
     if(KnobNames[i] == "Theta_Delta2Npi" || KnobNames[i] == "ThetaDelta2NRad" || KnobNames[i] == "DecayAngMEC" || KnobNames[i] == "VecFFCCQEshape"){
       xsec_param_prior[i] = 0.;
-      xsec_param_lb[i] = 0.;
-      xsec_param_ub[i] = +1.;
+      xsec_param_lb[i] = -3.;
+      xsec_param_ub[i] = +3.;
     } else {
     xsec_param_prior[i] = 0.;
     xsec_param_lb[i] = -3.;

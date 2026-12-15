@@ -416,7 +416,7 @@
       applyCondition: "[IsData]==0"
 
 - parameterName: "ThetaDelta2NRad"
-  isEnabled: true
+  isEnabled: false
   dialSetDefinitions:
     - dialType: Spline
       minimumSplineResponse: 0

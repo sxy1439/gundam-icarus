@@ -2,8 +2,8 @@
 
   isEnabled: true
 
-  #selectedDataEntry: "FakeDataFromMC"
-  selectedDataEntry: "IncreasedQEEvents"
+  selectedDataEntry: "FakeDataFromMC"
+  #selectedDataEntry: "LowQ2SuppressionFD"
 
   showSelectedEventCount: true
 
@@ -32,9 +32,9 @@
 
     - name: "LowQ2SuppressionFD"
       tree: "selected_tree_TClonesArrays/SelectedEvents_multisigmaSystTree"
-      nominalWeightFormula: "FluxCVWeight*LowQ2Suppression[0].Eval(1.0)"
+      nominalWeightFormula: "FluxCVWeight*LowQ2Suppression_correction"
       filePathList:
-        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_fdt_gundam_trees_newbdt_09costhmupicut_allsyst_fullstat.root"
 
     - name: "LQCDZExpFitFD"
       tree: "selected_tree_TClonesArrays/SelectedEvents_multisigmaSystTree"
@@ -104,7 +104,7 @@
 - name: "ICARUSNuMI_1mu1pi_SB1muNp"
 
   isEnabled: true
-  selectedDataEntry: "IncreasedQEEventsSB1"
+  selectedDataEntry: "FakeDataFromSBNp0piMC"
   showSelectedEventCount: true
 
   mc:
@@ -124,9 +124,9 @@
   
     - name: "LowQ2SuppressionFDSB1"
       tree: "selected_tree_TClonesArrays/SelectedEvents_sbccnp0pi_multisigmaSystTree"
-      nominalWeightFormula: "FluxCVWeight*LowQ2Suppression[0].Eval(1.0)"
+      nominalWeightFormula: "FluxCVWeight*LowQ2Suppression_correction"
       filePathList:
-        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_fdt_gundam_trees_newbdt_09costhmupicut_allsyst_fullstat.root"
 
     - name: "LQCDZExpFitFDSB1"
       tree: "selected_tree_TClonesArrays/SelectedEvents_sbccnp0pi_multisigmaSystTree"
@@ -194,7 +194,7 @@
 - name: "ICARUSNuMI_1mu1pi_SBCCOther"
 
   isEnabled: true
-  selectedDataEntry: "IncreasedQEEventsSB2"
+  selectedDataEntry: "FakeDataFromSBOtherMC"
   showSelectedEventCount: true
 
   mc:
@@ -214,9 +214,9 @@
 
     - name: "LowQ2SuppressionFDSB2"
       tree: "selected_tree_TClonesArrays/SelectedEvents_sbccother_multisigmaSystTree"
-      nominalWeightFormula: "FluxCVWeight*LowQ2Suppression[0].Eval(1.0)"
+      nominalWeightFormula: "FluxCVWeight*LowQ2Suppression_correction"
       filePathList:
-        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_fdt_gundam_trees_newbdt_09costhmupicut_allsyst_fullstat.root"
  
     - name: "LQCDZExpFitFDSB2"
       tree: "selected_tree_TClonesArrays/SelectedEvents_sbccother_multisigmaSystTree"
