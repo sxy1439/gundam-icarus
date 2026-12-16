@@ -9,5 +9,5 @@
       #- "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/test.root"
     #nominalWeightFormula: "CVWgt"
     #nominalWeightFormula: "(1.)"
-    nominalWeightFormula: "FluxCVWeight"
+    nominalWeightFormula: "FluxCVWeight*GENIEhA2025Weight"
 
