@@ -1,23 +1,24 @@
 
 CONFIGNAME="config_CalcXSec_RealData_MuonP.yaml"
-ntoys=100000
+ntoys=10000
 
-elements="with2SB_addedyzG4both_hA2025rwght"
+#elements="with2SB"
+elements="with2SB_noG4_nohA2025rwght"
 
 inputfitterfilename="test_muonP_fit_${elements}.root"
 inputfitter="output_files/fitter/same_true_reco_bin/${inputfitterfilename}"
 #inputfitter="test_muonP_fit_${elements}.root"
 
-#outfilename="test_muonP_xsec_bfforclosure_${elements}.root"
-outfilename="test_muonP_xsec_${elements}.root"
+outfilename="test_muonP_xsec_bfforclosure_${elements}.root"
+#outfilename="test_muonP_xsec_${elements}.root"
 
-#outxsecfile="output_files/xsec/use_bf_for_closure/same_true_reco_bin/${outfilename}"
-outxsecfile="output_files/xsec/same_true_reco_bin/${outfilename}"
+outxsecfile="output_files/xsec/use_bf_for_closure/same_true_reco_bin/${outfilename}"
+#outxsecfile="output_files/xsec/same_true_reco_bin/${outfilename}"
 
 #outxsecfile="test_muonP_xsec_${elements}.root"
 
-#gundamCalcXsec -c ${CONFIGNAME} -f ${inputfitter} -o ${outxsecfile} -n ${ntoys} --use-bf-as-xsec
-gundamCalcXsec -c ${CONFIGNAME} -f ${inputfitter} -o ${outxsecfile} -n ${ntoys}
+gundamCalcXsec -c ${CONFIGNAME} -f ${inputfitter} -o ${outxsecfile} -n ${ntoys} --use-bf-as-xsec
+#gundamCalcXsec -c ${CONFIGNAME} -f ${inputfitter} -o ${outxsecfile} -n ${ntoys}
 
 
 #gundamCalcXsec -c config_CalcXSec_FakeData_MuonP.yaml -f output_files/fitter/test_muonP_fit_withBothSB_asimov.root -o output_files/xsec/use_bf_for_closure/test_muonP_xsec_bfforclosure_withBothSB_asimov.root -n 1000 --use-bf-as-xsec

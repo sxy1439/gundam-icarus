@@ -3,7 +3,8 @@ CONFIGNAME="config_ToyGenerator_RealData_MuonP.yaml"
 ntoys=100000
 
 
-elements="with2SB_addedyzG4both_hA2025rwght"
+elements="with2SB"
+#elements="with2SB_addedyzG4both_hA2025rwght"
 
 inputfitter="output_files/fitter/same_true_reco_bin/test_muonP_fit_${elements}.root"
 #inputfitter="test_muonP_fit_${elements}.root"

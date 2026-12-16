@@ -15,7 +15,7 @@
       applyCondition: "[IsData]==0"
 
 - parameterName: "detector_gain_muonprimtrkp"
-  isEnabled: true
+  isEnabled: false
   dialSetDefinitions:
     - dialType: Spline
       minimumSplineResponse: 0

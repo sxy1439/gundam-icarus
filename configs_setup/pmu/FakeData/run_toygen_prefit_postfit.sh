@@ -5,7 +5,7 @@ ntoys=100000
 
 #elements="with2SB_asimov"
 #elements="with2SB_noRESinSignal"
-elements="with2SB_LowQ2SuppressionFD"
+elements="with2SB_MINERvAZExpFitFD"
 
 inputfitter="output_files/fitter/same_true_reco_bin/test_muonP_fit_${elements}.root"
 fitmodes=("prefit" "postfit")
@@ -13,7 +13,7 @@ fitmodes=("prefit" "postfit")
 
 len=${#fitmodes[@]}
 
-for ((i=1; i<len; i++))
+for ((i=0; i<len; i++))
 do
   echo "-- running toy gen --"
   fitype=${fitmodes[${i}]}
