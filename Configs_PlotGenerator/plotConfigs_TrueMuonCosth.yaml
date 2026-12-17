@@ -15,7 +15,7 @@ histogramsDefinition:
     splitVars: ["IsSignal"]
     useSampleBinning: true
     rescaleAsBinWidth: true
-    xTitle: "p_{#mu} (GeV/c)"
+    xTitle: "cos#theta_{#mu}"
     yTitle: "Slices"
 
 canvasParameters:

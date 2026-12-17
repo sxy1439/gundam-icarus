@@ -2,8 +2,8 @@
 
   isEnabled: true
 
-  #selectedDataEntry: "FakeDataFromMC"
-  selectedDataEntry: "MINERvAZExpFitFD"
+  selectedDataEntry: "FakeDataFromMC"
+  #selectedDataEntry: "MINERvAZExpFitFD"
 
   showSelectedEventCount: true
 
@@ -104,7 +104,7 @@
 - name: "ICARUSNuMI_1mu1pi_SB1muNp"
 
   isEnabled: true
-  selectedDataEntry: "MINERvAZExpFitFDSB1"
+  selectedDataEntry: "FakeDataFromSBNp0piMC"
   showSelectedEventCount: true
 
   mc:
@@ -194,7 +194,7 @@
 - name: "ICARUSNuMI_1mu1pi_SBCCOther"
 
   isEnabled: true
-  selectedDataEntry: "MINERvAZExpFitFDSB2"
+  selectedDataEntry: "FakeDataFromSBOtherMC"
   showSelectedEventCount: true
 
   mc:
