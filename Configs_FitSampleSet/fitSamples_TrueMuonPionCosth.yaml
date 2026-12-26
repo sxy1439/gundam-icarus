@@ -8,7 +8,7 @@ fitSampleList:
     #selectionCuts: "TrueE>0.3 && TruePDG>0." # (numu) but Enu>0.3 GeV
 
     dataSets: ["ICARUSNuMI_1mu1pi_true"]
-    parameterSetName: "Template Parameter TrueMuonPionCosth"
+    parameterSetName: "Template Parameter TrueCosThMuPi"
     yAxis: "#frac{d #sigma}{d cos{#theta_{#mu#pi}}} #frac{cm^{2}}{Ar}"
     normaliseParameterList:
       - name: "Constant flux"

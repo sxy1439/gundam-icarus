@@ -4,17 +4,6 @@
     - dialType: Spline
       minimumSplineResponse: 0
       dialLeafName: "detector_cathodeBend_muonprimtrkp"
-      applyOnDataSets: ["ICARUSNuMI_1mu1pi"]
-      applyCondition: "[IsData]==0"
-    - dialType: Spline
-      minimumSplineResponse: 0
-      dialLeafName: "detector_cathodeBend_leadsbccnp0pimup"
-      applyOnDataSets: ["ICARUSNuMI_1mu1pi_SB1muNp"]
-      applyCondition: "[IsData]==0"
-    - dialType: Spline
-      minimumSplineResponse: 0
-      dialLeafName: "detector_cathodeBend_leadsbccothermup"
-      applyOnDataSets: ["ICARUSNuMI_1mu1pi_SBCCOther"]
       applyCondition: "[IsData]==0"
 
 - parameterName: "detector_cohNoise"
@@ -23,17 +12,6 @@
     - dialType: Spline
       minimumSplineResponse: 0
       dialLeafName: "detector_cohNoise_muonprimtrkp"
-      applyOnDataSets: ["ICARUSNuMI_1mu1pi"]
-      applyCondition: "[IsData]==0"
-    - dialType: Spline
-      minimumSplineResponse: 0
-      dialLeafName: "detector_cohNoise_leadsbccnp0pimup"
-      applyOnDataSets: ["ICARUSNuMI_1mu1pi_SB1muNp"]
-      applyCondition: "[IsData]==0"
-    - dialType: Spline
-      minimumSplineResponse: 0
-      dialLeafName: "detector_cohNoise_leadsbccothermup"
-      applyOnDataSets: ["ICARUSNuMI_1mu1pi_SBCCOther"]
       applyCondition: "[IsData]==0"
 
 - parameterName: "detector_gain"
@@ -42,17 +20,6 @@
     - dialType: Spline
       minimumSplineResponse: 0
       dialLeafName: "detector_gain_muonprimtrkp"
-      applyOnDataSets: ["ICARUSNuMI_1mu1pi"]
-      applyCondition: "[IsData]==0"
-    - dialType: Spline
-      minimumSplineResponse: 0
-      dialLeafName: "detector_gain_leadsbccnp0pimup"
-      applyOnDataSets: ["ICARUSNuMI_1mu1pi_SB1muNp"]
-      applyCondition: "[IsData]==0"
-    - dialType: Spline
-      minimumSplineResponse: 0
-      dialLeafName: "detector_gain_leadsbccothermup"
-      applyOnDataSets: ["ICARUSNuMI_1mu1pi_SBCCOther"]
       applyCondition: "[IsData]==0"
 
 - parameterName: "detector_intNoise"
@@ -61,17 +28,6 @@
     - dialType: Spline
       minimumSplineResponse: 0
       dialLeafName: "detector_intNoise_muonprimtrkp"
-      applyOnDataSets: ["ICARUSNuMI_1mu1pi"]
-      applyCondition: "[IsData]==0"
-    - dialType: Spline
-      minimumSplineResponse: 0
-      dialLeafName: "detector_intNoise_leadsbccnp0pimup"
-      applyOnDataSets: ["ICARUSNuMI_1mu1pi_SB1muNp"]
-      applyCondition: "[IsData]==0"
-    - dialType: Spline
-      minimumSplineResponse: 0
-      dialLeafName: "detector_intNoise_leadsbccothermup"
-      applyOnDataSets: ["ICARUSNuMI_1mu1pi_SBCCOther"]
       applyCondition: "[IsData]==0"
 
 - parameterName: "detector_recomod"
@@ -80,17 +36,6 @@
     - dialType: Spline
       minimumSplineResponse: 0
       dialLeafName: "detector_recomod_muonprimtrkp"
-      applyOnDataSets: ["ICARUSNuMI_1mu1pi"]
-      applyCondition: "[IsData]==0"
-    - dialType: Spline
-      minimumSplineResponse: 0
-      dialLeafName: "detector_recomod_leadsbccnp0pimup"
-      applyOnDataSets: ["ICARUSNuMI_1mu1pi_SB1muNp"]
-      applyCondition: "[IsData]==0"
-    - dialType: Spline
-      minimumSplineResponse: 0
-      dialLeafName: "detector_recomod_leadsbccothermup"
-      applyOnDataSets: ["ICARUSNuMI_1mu1pi_SBCCOther"]
       applyCondition: "[IsData]==0"
 
 - parameterName: "detector_wireGap"
@@ -99,17 +44,6 @@
     - dialType: Spline
       minimumSplineResponse: 0
       dialLeafName: "detector_wireGap_muonprimtrkp"
-      applyOnDataSets: ["ICARUSNuMI_1mu1pi"]
-      applyCondition: "[IsData]==0"
-    - dialType: Spline
-      minimumSplineResponse: 0
-      dialLeafName: "detector_wireGap_leadsbccnp0pimup"
-      applyOnDataSets: ["ICARUSNuMI_1mu1pi_SB1muNp"]
-      applyCondition: "[IsData]==0"
-    - dialType: Spline
-      minimumSplineResponse: 0
-      dialLeafName: "detector_wireGap_leadsbccothermup"
-      applyOnDataSets: ["ICARUSNuMI_1mu1pi_SBCCOther"]
       applyCondition: "[IsData]==0"
 
 - parameterName: "detector_LTcryo"
@@ -118,17 +52,6 @@
     - dialType: Spline
       minimumSplineResponse: 0
       dialLeafName: "detector_LTcryo_muonprimtrkp"
-      applyOnDataSets: ["ICARUSNuMI_1mu1pi"]
-      applyCondition: "[IsData]==0"
-    - dialType: Spline
-      minimumSplineResponse: 0
-      dialLeafName: "detector_LTcryo_leadsbccnp0pimup"
-      applyOnDataSets: ["ICARUSNuMI_1mu1pi_SB1muNp"]
-      applyCondition: "[IsData]==0"
-    - dialType: Spline
-      minimumSplineResponse: 0
-      dialLeafName: "detector_LTcryo_leadsbccothermup"
-      applyOnDataSets: ["ICARUSNuMI_1mu1pi_SBCCOther"]
       applyCondition: "[IsData]==0"
 
 - parameterName: "detector_yznonunif"
@@ -137,15 +60,4 @@
     - dialType: Spline
       minimumSplineResponse: 0
       dialLeafName: "detector_yznonunif_muonprimtrkp"
-      applyOnDataSets: ["ICARUSNuMI_1mu1pi"]
-      applyCondition: "[IsData]==0"
-    - dialType: Spline
-      minimumSplineResponse: 0
-      dialLeafName: "detector_yznonunif_leadsbccnp0pimup"
-      applyOnDataSets: ["ICARUSNuMI_1mu1pi_SB1muNp"]
-      applyCondition: "[IsData]==0"
-    - dialType: Spline
-      minimumSplineResponse: 0
-      dialLeafName: "detector_yznonunif_leadsbccothermup"
-      applyOnDataSets: ["ICARUSNuMI_1mu1pi_SBCCOther"]
       applyCondition: "[IsData]==0"
