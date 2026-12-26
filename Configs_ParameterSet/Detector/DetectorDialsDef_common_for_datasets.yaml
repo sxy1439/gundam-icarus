@@ -1,0 +1,63 @@
+- parameterName: "detector_cathodeBend"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "detector_cathodeBend_muonprimtrkp"
+      applyCondition: "[IsData]==0"
+
+- parameterName: "detector_cohNoise"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "detector_cohNoise_muonprimtrkp"
+      applyCondition: "[IsData]==0"
+
+- parameterName: "detector_gain"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "detector_gain_muonprimtrkp"
+      applyCondition: "[IsData]==0"
+
+- parameterName: "detector_intNoise"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "detector_intNoise_muonprimtrkp"
+      applyCondition: "[IsData]==0"
+
+- parameterName: "detector_recomod"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "detector_recomod_muonprimtrkp"
+      applyCondition: "[IsData]==0"
+
+- parameterName: "detector_wireGap"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "detector_wireGap_muonprimtrkp"
+      applyCondition: "[IsData]==0"
+
+- parameterName: "detector_LTcryo"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "detector_LTcryo_muonprimtrkp"
+      applyCondition: "[IsData]==0"
+
+- parameterName: "detector_yznonunif"
+  isEnabled: true
+  dialSetDefinitions:
+    - dialType: Spline
+      minimumSplineResponse: 0
+      dialLeafName: "detector_yznonunif_muonprimtrkp"
+      applyCondition: "[IsData]==0"

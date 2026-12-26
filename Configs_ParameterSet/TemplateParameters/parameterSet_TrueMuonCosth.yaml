@@ -15,5 +15,5 @@ dialSetDefinitions:
     printDialsSummary: true
 
 #parameterLimits:
-#  minValue: 0.226
-#  maxValue: 2.5
+#  minValue: 0.0
+#  maxValue: 3.0

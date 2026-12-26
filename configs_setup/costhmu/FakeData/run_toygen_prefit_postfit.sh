@@ -22,11 +22,11 @@ do
   outfilename="output_files/toy_gen/${fitype}/same_true_reco_bin/test_muonCosth_toygen_${fitype}_${elements}.root"
 
   if [[ $i -eq 0 ]]; then
-	  #gundamToyGenerator -c ${CONFIGNAME} -f ${inputfitter} -o ${outfilename} -s 1 -t 8 --use-prefit --use-data-entry Asimov -n ${ntoys} 
-	  gundamToyGenerator -c ${CONFIGNAME} -f ${inputfitter} -o ${outfilename} -s 1 -t 8 --use-prefit -n ${ntoys}
+	  gundamToyGenerator -c ${CONFIGNAME} -f ${inputfitter} -o ${outfilename} -s 1 -t 8 --use-prefit --use-data-entry Asimov -n ${ntoys} 
+	  #gundamToyGenerator -c ${CONFIGNAME} -f ${inputfitter} -o ${outfilename} -s 1 -t 8 --use-prefit -n ${ntoys}
   else 
-	  #gundamToyGenerator -c ${CONFIGNAME} -f ${inputfitter} -o ${outfilename} -s 1 -t 8 --use-bf --use-data-entry Asimov -n ${ntoys}
-	  gundamToyGenerator -c ${CONFIGNAME} -f ${inputfitter} -o ${outfilename} -s 1 -t 8 --use-bf -n ${ntoys}
+	  gundamToyGenerator -c ${CONFIGNAME} -f ${inputfitter} -o ${outfilename} -s 1 -t 8 --use-bf --use-data-entry Asimov -n ${ntoys}
+	  #gundamToyGenerator -c ${CONFIGNAME} -f ${inputfitter} -o ${outfilename} -s 1 -t 8 --use-bf -n ${ntoys}
   fi
 
   echo " -- done with the toy fitter -- "

@@ -10,7 +10,7 @@ elements="with2SB_asimov"
 inputfitterfilename="test_muonCosth_fit_${elements}.root"
 inputfitter="output_files/fitter/same_true_reco_bin/${inputfitterfilename}"
 
-outfilename="test_muonCoth_xsec_bfforclosure_${elements}.root"
+outfilename="test_muonCosth_xsec_bfforclosure_${elements}.root"
 #outfilename="test_muonCosth_xsec_${elements}.root"
 
 outxsecfile="output_files/xsec/use_bf_for_closure/same_true_reco_bin/${outfilename}"

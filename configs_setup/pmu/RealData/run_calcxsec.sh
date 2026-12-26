@@ -2,8 +2,8 @@
 CONFIGNAME="config_CalcXSec_RealData_MuonP.yaml"
 ntoys=100000
 
-#elements="with2SB"
-elements="with2SB_noG4_butwithhA2025rwght"
+elements="with2SB"
+#elements="with2SB_noG4_butwithhA2025rwght"
 
 inputfitterfilename="test_muonP_fit_${elements}.root"
 inputfitter="output_files/fitter/same_true_reco_bin/${inputfitterfilename}"

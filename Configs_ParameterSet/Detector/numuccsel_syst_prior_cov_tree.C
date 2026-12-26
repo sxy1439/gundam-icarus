@@ -63,6 +63,15 @@ void numuccsel_syst_prior_cov_tree(std::string out_file){
 
 std::vector<std::string> GetDetSystknobs(){
   return {
+          Form("%s_cathodeBend", DetKnobPrefix.c_str()),
+          Form("%s_cohNoise", DetKnobPrefix.c_str()),
+          Form("%s_gain", DetKnobPrefix.c_str()),
+          Form("%s_intNoise", DetKnobPrefix.c_str()),
+          Form("%s_recomod", DetKnobPrefix.c_str()),
+          Form("%s_wireGap", DetKnobPrefix.c_str()),
+          Form("%s_LTcryo", DetKnobPrefix.c_str()),
+          Form("%s_yznonunif", DetKnobPrefix.c_str()),
+          /*
 	  Form("%s_cathodeBend_%s", DetKnobPrefix.c_str(), VarName.c_str()),
 	  Form("%s_cohNoise_%s", DetKnobPrefix.c_str(), VarName.c_str()),
 	  Form("%s_gain_%s", DetKnobPrefix.c_str(), VarName.c_str()),
@@ -70,6 +79,7 @@ std::vector<std::string> GetDetSystknobs(){
 	  Form("%s_recomod_%s", DetKnobPrefix.c_str(), VarName.c_str()),
 	  Form("%s_wireGap_%s", DetKnobPrefix.c_str(), VarName.c_str()),
           Form("%s_LTcryo_%s", DetKnobPrefix.c_str(), VarName.c_str()),
-          //Form("%s_yznonunif_%s", DetKnobPrefix.c_str(), VarName.c_str()),
+          Form("%s_yznonunif_%s", DetKnobPrefix.c_str(), VarName.c_str()),
+          */
   };
 }

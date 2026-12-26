@@ -1,4 +1,4 @@
-- parameterName: "detector_cathodeBend_muonprimtrkp"
+- parameterName: "detector_cathodeBend"
   isEnabled: true
   dialSetDefinitions:
     - dialType: Spline
@@ -6,7 +6,7 @@
       dialLeafName: "detector_cathodeBend_muonprimtrkp"
       applyCondition: "[IsData]==0"
 
-- parameterName: "detector_cohNoise_muonprimtrkp"
+- parameterName: "detector_cohNoise"
   isEnabled: true
   dialSetDefinitions:
     - dialType: Spline
@@ -14,15 +14,15 @@
       dialLeafName: "detector_cohNoise_muonprimtrkp"
       applyCondition: "[IsData]==0"
 
-- parameterName: "detector_gain_muonprimtrkp"
-  isEnabled: false
+- parameterName: "detector_gain"
+  isEnabled: true
   dialSetDefinitions:
     - dialType: Spline
       minimumSplineResponse: 0
       dialLeafName: "detector_gain_muonprimtrkp"
       applyCondition: "[IsData]==0"
 
-- parameterName: "detector_intNoise_muonprimtrkp"
+- parameterName: "detector_intNoise"
   isEnabled: true
   dialSetDefinitions:
     - dialType: Spline
@@ -30,7 +30,7 @@
       dialLeafName: "detector_intNoise_muonprimtrkp"
       applyCondition: "[IsData]==0"
 
-- parameterName: "detector_recomod_muonprimtrkp"
+- parameterName: "detector_recomod"
   isEnabled: true
   dialSetDefinitions:
     - dialType: Spline
@@ -38,7 +38,7 @@
       dialLeafName: "detector_recomod_muonprimtrkp"
       applyCondition: "[IsData]==0"
 
-- parameterName: "detector_wireGap_muonprimtrkp"
+- parameterName: "detector_wireGap"
   isEnabled: true
   dialSetDefinitions:
     - dialType: Spline
@@ -46,7 +46,7 @@
       dialLeafName: "detector_wireGap_muonprimtrkp"
       applyCondition: "[IsData]==0"
 
-- parameterName: "detector_LTcryo_muonprimtrkp"
+- parameterName: "detector_LTcryo"
   isEnabled: true
   dialSetDefinitions:
     - dialType: Spline
@@ -54,7 +54,7 @@
       dialLeafName: "detector_LTcryo_muonprimtrkp"
       applyCondition: "[IsData]==0"
 
-- parameterName: "detector_yznonunif_muonprimtrkp"
+- parameterName: "detector_yznonunif"
   isEnabled: true
   dialSetDefinitions:
     - dialType: Spline
