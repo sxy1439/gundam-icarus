@@ -2,8 +2,8 @@
 
   isEnabled: true
 
-  selectedDataEntry: "FakeDataFromMC"
-  #selectedDataEntry: "MINERvAZExpFitFD"
+  #selectedDataEntry: "FakeDataFromMC"
+  selectedDataEntry: "DetLTCryoSystFD"
 
   showSelectedEventCount: true
 
@@ -47,6 +47,12 @@
       nominalWeightFormula: "FluxCVWeight*MINERvAZExpFit_correction"
       filePathList:
         - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_fdt_gundam_trees_newbdt_09costhmupicut_allsyst_fullstat.root"
+
+    - name: "DetLTCryoSystFD"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_multisigmaSystTree"
+      nominalWeightFormula: "FluxCVWeight*detector_LTcryo_muonprimtrkp[0].Eval(1.0)"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
 
     - name: "ScaledLowerPmu1"
       tree: "selected_tree_TClonesArrays/SelectedEvents_multisigmaSystTree"
@@ -104,7 +110,7 @@
 - name: "ICARUSNuMI_1mu1pi_SB1muNp"
 
   isEnabled: true
-  selectedDataEntry: "FakeDataFromSBNp0piMC"
+  selectedDataEntry: "DetLTCryoSystFDSB1"
   showSelectedEventCount: true
 
   mc:
@@ -139,6 +145,12 @@
       nominalWeightFormula: "FluxCVWeight*MINERvAZExpFit_correction"
       filePathList:
         - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_fdt_gundam_trees_newbdt_09costhmupicut_allsyst_fullstat.root"
+
+    - name: "DetLTCryoSystFDSB1"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_sbccnp0pi_multisigmaSystTree"
+      nominalWeightFormula: "FluxCVWeight*detector_LTcryo_leadsbccnp0pimup[0].Eval(1.0)"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
 
     - name: "ScaledLowerPmu1SB1"
       tree: "selected_tree_TClonesArrays/SelectedEvents_sbccnp0pi_multisigmaSystTree"
@@ -194,7 +206,7 @@
 - name: "ICARUSNuMI_1mu1pi_SBCCOther"
 
   isEnabled: true
-  selectedDataEntry: "FakeDataFromSBOtherMC"
+  selectedDataEntry: "DetLTCryoSystFDSB2"
   showSelectedEventCount: true
 
   mc:
@@ -229,6 +241,12 @@
       nominalWeightFormula: "FluxCVWeight*MINERvAZExpFit_correction"
       filePathList:
         - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_fdt_gundam_trees_newbdt_09costhmupicut_allsyst_fullstat.root"
+
+    - name: "DetLTCryoSystFDSB2"
+      tree: "selected_tree_TClonesArrays/SelectedEvents_sbccother_multisigmaSystTree"
+      nominalWeightFormula: "FluxCVWeight*detector_LTcryo_leadsbccothermup[0].Eval(1.0)"
+      filePathList:
+        - "/exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root"
 
     - name: "ScaledLowerPmu1SB2"
       tree: "selected_tree_TClonesArrays/SelectedEvents_sbccother_multisigmaSystTree"

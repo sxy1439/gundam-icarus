@@ -1,6 +1,6 @@
 
 CONFIGNAME="config_CalcXSec_RealData_MuonCosth.yaml"
-ntoys=100000
+ntoys=10000
 
 elements="with2SB"
 
