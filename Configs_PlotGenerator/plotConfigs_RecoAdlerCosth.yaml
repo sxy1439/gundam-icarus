@@ -11,7 +11,7 @@ varDictionnaries:
       - { value: 1, title: "Signal", color: 855 } # kOrange
 
 histogramsDefinition:
-  - varToPlot: "RecoAdlerCosTh"
+  - varToPlot: "Raw"
     splitVars: ["IsSignal"]
     useSampleBinning: true
     rescaleAsBinWidth: false
