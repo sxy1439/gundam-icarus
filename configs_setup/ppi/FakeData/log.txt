@@ -1,0 +1,699 @@
+2026.12.27 18:40:33 [32m INFO[0m [90mGundamGreetings[0m: ────────────────────────────────────────────────────────
+2026.12.27 18:40:33 [32m INFO[0m [90mGundamGreetings[0m: Welcome to GUNDAM main fitter v1.9.0f+735-ge0fcae13/HEAD
+2026.12.27 18:40:33 [32m INFO[0m [90mGundamGreetings[0m: ────────────────────────────────────────────────────────
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: > gundamFitter is the main interface for the fitter.
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: > 
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: > It takes a set of inputs through config files and command line argument,
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: > and initialize the fitter engine.
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: > Once ready, the fitter minimize the likelihood function and
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: > produce a set of plot saved in the output ROOT file.
+
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: Usage: 
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: ──────────── Main options ────────────
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: configFile {-c,--config-file}: Specify path to the fitter config file (expected: 1 value)
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: nbThreads {-t,--nb-threads}: Specify nb of parallel threads (expected: 1 value)
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: outputFilePath {-o,--out-file}: Specify the output file (expected: 1 value)
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: outputDir {--out-dir}: Specify the output directory (expected: 1 value)
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: randomSeed {-s,--seed}: Set random seed (expected: 1 value)
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: useDataEntry {--use-data-entry}: Overrides "selectedDataEntry" in dataSet config. Second arg is to select a given dataset (expected: 1 value)
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: injectParameterConfig {--inject-parameters}: Inject parameters defined in the provided config file (expected: 1 value)
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: injectToyParameters {--inject-toy-parameter}: Inject parameters defined in the provided config file (expected: 1 value)
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: appendix {--appendix}: Add appendix to the output file name (expected: 1 value)
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: ──────────── Trigger options ────────────
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: dry-run {--dry-run,-d}: Perform the full sequence of initialization, but don't do the actual fit. (trigger)
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: asimov {-a,--asimov}: Use MC dataset to fill the data histograms (trigger)
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: skipHesse {--skip-hesse}: Don't perform postfit error evaluation (trigger)
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: generateOneSigmaPlots {--one-sigma}: Generate one sigma plots (trigger)
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: lightOutputMode {--light-mode}: Disable plot generation (trigger)
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: ignoreVersionCheck {--ignore-version}: Don't check GUNDAM version with config request (trigger)
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: scanParameters {--scan}: Enable parameter scan before and after the fit (can provide nSteps) (optional: 1 value)
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: scanLine {--scan-line}: Provide par injector files: start and end point or only end point (start will be prefit) (optional: 2 values)
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: toyFit {--toy}: Run a toy fit (optional arg to provide toy index) (optional: 1 value)
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: enablePca {--pca,--enable-pca}: Enable principle component analysis for eigen decomposed parameter sets (optional: 2 values)
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: ──────────── Runtime options ────────────
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: kickMc {--kick-mc}: Amount to push the starting parameters away from their prior values (default: 0) (optional: 1 value)
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: debugVerbose {--debug}: Enable debug verbose (can provide verbose level arg) (optional: 1 value)
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: usingCacheManager {--cache-manager}: Toggle the usage of the CacheManager (i.e. the GPU) [empty, 'on', or 'off'] (optional: 1 value)
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: usingGpu {--gpu}: Use GPU parallelization (trigger)
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: overrides {-O,--override}: Add a config override [e.g. /fitterEngineConfig/engineType=mcmc) (expected: N values)
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: overrideFiles {-of,--override-files}: Provide config files that will override keys (expected: N values)
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: ──────────── Debugging options ────────────
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: forceDirect {--cpu}: Force direct calculation of weights (for debugging) (trigger)
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: debugMaxNbEventToLoad {-me,--max-events}: Set the maximum number of events to load per dataset (expected: 1 value)
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: ────────────────────────
+
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: Provided arguments: 
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: configFile: { "config_Fitter_FakeData_PionP.yaml" }
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: outputFilePath: { "output_files/fitter/same_true_reco_bin/test_pionP_fit_with2SB_asimov.root" }
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: asimov: true
+
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: {"configFile": "config_Fitter_FakeData_PionP.yaml", "outputFilePath": "output_files/fitter/same_true_reco_bin/test_pionP_fit_with2SB_asimov.root", "asimov": "true"}
+2026.12.27 18:40:33 [33m WARN[0m [90mgundamFitter[0m: Cache::Manager enabled but turned off for job
+2026.12.27 18:40:33 [32m INFO[0m [90mgundamFitter[0m: Running the fitter with 1 parallel threads.
+2026.12.27 18:40:33 [32m INFO[0m [90mConfigUtils[0m: Reading config file: config_Fitter_FakeData_PionP.yaml
+2026.12.27 18:40:34 [32m INFO[0m [90mgundamFitter[0m: Version check passed: 1.9.0f >= 1.9.0
+2026.12.27 18:40:34 [33m WARN[0m [90mGundamApp[0m: Creating output file: "output_files/fitter/same_true_reco_bin/test_pionP_fit_with2SB_asimov.root"...
+2026.12.27 18:40:34 [32m INFO[0m [90mGundamApp[0m: Writing general app info in output file...
+2026.12.27 18:40:34 [32m INFO[0m [90mgundamFitter[0m: FitterEngine setup...
+2026.12.27 18:40:34 [32m INFO[0m [90mFitterEngine[0m: Reading FitterEngine config...
+2026.12.27 18:40:34 [32m INFO[0m [90mParameterSet[0m: Found parameter binning within dialSetDefinition. Defining parameters number...
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialType = Norm
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialType = Norm
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialType = Norm
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialType = Norm
+
+2026.12.27 18:40:34 [32m INFO[0m [90mPropagator[0m: Printing propagator configuration:
+2026.12.27 18:40:34 [32m INFO[0m [90mSampleSet[0m: 3 samples defined.
+2026.12.27 18:40:34 [32m INFO[0m [90mSample[0m: #0, name(signal_RecoPionP), nBins(4)
+2026.12.27 18:40:34 [32m INFO[0m [90mSample[0m: #1, name(1muNpsideband_RecoMuonP), nBins(8)
+2026.12.27 18:40:34 [32m INFO[0m [90mSample[0m: #2, name(Othersideband_RecoMuonP), nBins(8)
+2026.12.27 18:40:34 [32m INFO[0m [90mParametersManager[0m: _throwToyParametersWithGlobalCov_ = 0
+2026.12.27 18:40:34 [32m INFO[0m [90mParametersManager[0m: _reThrowParSetIfOutOfPhysical_ = 1
+2026.12.27 18:40:34 [32m INFO[0m [90mParametersManager[0m: 7 parameter sets defined.
+2026.12.27 18:40:34 [32m INFO[0m [90mParameterSet[0m: name(Template Parameter TruePionP), nPars(4)
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Template Parameter TruePionP/#0, isEnabled=1: value=1, prior=1, stdDev=0.1, bounds=[ 0, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Template Parameter TruePionP/#1, isEnabled=1: value=1, prior=1, stdDev=0.1, bounds=[ 0, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Template Parameter TruePionP/#2, isEnabled=1: value=1, prior=1, stdDev=0.1, bounds=[ 0, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Template Parameter TruePionP/#3, isEnabled=1: value=1, prior=1, stdDev=0.1, bounds=[ 0, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameterSet[0m: name(Cross section Systematics), nPars(51)
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#0_ZExpA1CCQE, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#1_ZExpA2CCQE, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#2_ZExpA3CCQE, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#3_ZExpA4CCQE, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#4_VecFFCCQEshape, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#5_RPA_CCQE, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#6_CoulombCCQE, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#7_NormCCMEC, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#8_NormNCMEC, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#9_DecayAngMEC, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#10_MaNCEL, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#11_EtaNCEL, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#12_MaCCRES, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#13_MvCCRES, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#14_MaNCRES, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#15_MvNCRES, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#16_NonRESBGvpCC1pi, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#17_NonRESBGvpCC2pi, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#18_NonRESBGvpNC1pi, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#19_NonRESBGvpNC2pi, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#20_NonRESBGvnCC1pi, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#21_NonRESBGvnCC2pi, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#22_NonRESBGvnNC1pi, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#23_NonRESBGvnNC2pi, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#24_NonRESBGvbarpCC1pi, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#25_NonRESBGvbarpCC2pi, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#26_NonRESBGvbarpNC1pi, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#27_NonRESBGvbarpNC2pi, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#28_NonRESBGvbarnCC1pi, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#29_NonRESBGvbarnCC2pi, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#30_NonRESBGvbarnNC1pi, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#31_NonRESBGvbarnNC2pi, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#32_RDecBR1gamma, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#33_RDecBR1eta, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#34_NormCCCOH, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#35_NormNCCOH, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#36_AhtBY, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#37_BhtBY, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#38_CV1uBY, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#39_CV2uBY, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#40_MFP_pi, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#41_FrCEx_pi, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#42_FrInel_pi, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#43_FrAbs_pi, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#44_FrPiProd_pi, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#45_MFP_N, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#46_FrCEx_N, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#47_FrInel_N, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#48_FrAbs_N, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#49_FrPiProd_N, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Cross section Systematics/#50_Theta_Delta2Npi, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameterSet[0m: name(Flux Systematics), nPars(25)
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Flux Systematics/#0_Beam_shift_x_p1mm, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Flux Systematics/#1_Beam_shift_y_p1mm, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Flux Systematics/#2_Beam_spot_1_7mm, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Flux Systematics/#3_Horn1_x_p3mm, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Flux Systematics/#4_Horn1_y_p3mm, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Flux Systematics/#5_Horn2_x_p3mm, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Flux Systematics/#6_Horn2_y_p3mm, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Flux Systematics/#7_Horn_p2kA, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Flux Systematics/#8_Horns_2mm_water, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Flux Systematics/#9_Target_z_p7mm, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Flux Systematics/#10_pca_0, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Flux Systematics/#11_pca_1, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Flux Systematics/#12_pca_2, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Flux Systematics/#13_pca_3, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Flux Systematics/#14_pca_4, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Flux Systematics/#15_pca_5, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Flux Systematics/#16_pca_6, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Flux Systematics/#17_pca_7, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Flux Systematics/#18_pca_8, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Flux Systematics/#19_pca_9, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Flux Systematics/#20_pca_10, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Flux Systematics/#21_pca_11, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Flux Systematics/#22_pca_12, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Flux Systematics/#23_pca_13, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Flux Systematics/#24_pca_14, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameterSet[0m: name(Detector Systematics), nPars(8)
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Detector Systematics/#0_detector_cathodeBend, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Detector Systematics/#1_detector_cohNoise, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Detector Systematics/#2_detector_gain, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Detector Systematics/#3_detector_intNoise, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Detector Systematics/#4_detector_recomod, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Detector Systematics/#5_detector_wireGap, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Detector Systematics/#6_detector_LTcryo, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: Detector Systematics/#7_detector_yznonunif, isEnabled=1: value=0, prior=0, stdDev=1, bounds=[ -3, 3 ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameterSet[0m: name(G4 Proton Fate), nPars(6)
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: G4 Proton Fate/#0, isEnabled=1: value=1, prior=1, stdDev=0.00485495, bounds=[ -inf, +inf ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: G4 Proton Fate/#1, isEnabled=1: value=1, prior=1, stdDev=0.00344906, bounds=[ -inf, +inf ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: G4 Proton Fate/#2, isEnabled=1: value=1, prior=1, stdDev=0.0372171, bounds=[ -inf, +inf ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: G4 Proton Fate/#3, isEnabled=1: value=1, prior=1, stdDev=0.00487538, bounds=[ -inf, +inf ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: G4 Proton Fate/#4, isEnabled=1: value=1, prior=1, stdDev=0.00424855, bounds=[ -inf, +inf ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: G4 Proton Fate/#5, isEnabled=1: value=1, prior=1, stdDev=0.0119739, bounds=[ -inf, +inf ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameterSet[0m: name(G4 Piplus Fate), nPars(6)
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: G4 Piplus Fate/#0, isEnabled=1: value=1, prior=1, stdDev=0.00706844, bounds=[ -inf, +inf ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: G4 Piplus Fate/#1, isEnabled=1: value=1, prior=1, stdDev=0.0219849, bounds=[ -inf, +inf ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: G4 Piplus Fate/#2, isEnabled=1: value=1, prior=1, stdDev=0.0172974, bounds=[ -inf, +inf ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: G4 Piplus Fate/#3, isEnabled=1: value=1, prior=1, stdDev=0.012535, bounds=[ -inf, +inf ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: G4 Piplus Fate/#4, isEnabled=1: value=1, prior=1, stdDev=0.00263535, bounds=[ -inf, +inf ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: G4 Piplus Fate/#5, isEnabled=1: value=1, prior=1, stdDev=0.01973, bounds=[ -inf, +inf ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameterSet[0m: name(G4 Piminus Fate), nPars(4)
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: G4 Piminus Fate/#0, isEnabled=1: value=1, prior=1, stdDev=0.00464035, bounds=[ -inf, +inf ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: G4 Piminus Fate/#1, isEnabled=1: value=1, prior=1, stdDev=0.00830213, bounds=[ -inf, +inf ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: G4 Piminus Fate/#2, isEnabled=1: value=1, prior=1, stdDev=0.0094588, bounds=[ -inf, +inf ]
+2026.12.27 18:40:34 [32m INFO[0m [90mParameter[0m: G4 Piminus Fate/#3, isEnabled=1: value=1, prior=1, stdDev=0.0218878, bounds=[ -inf, +inf ]
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Template Parameter TruePionP
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#0_ZExpA1CCQE
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#1_ZExpA2CCQE
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#2_ZExpA3CCQE
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#3_ZExpA4CCQE
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#4_VecFFCCQEshape
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#5_RPA_CCQE
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#6_CoulombCCQE
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#7_NormCCMEC
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#8_NormNCMEC
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#9_DecayAngMEC
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#10_MaNCEL
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#11_EtaNCEL
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#12_MaCCRES
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#13_MvCCRES
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#14_MaNCRES
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#15_MvNCRES
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#16_NonRESBGvpCC1pi
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#17_NonRESBGvpCC2pi
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#18_NonRESBGvpNC1pi
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#19_NonRESBGvpNC2pi
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#20_NonRESBGvnCC1pi
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#21_NonRESBGvnCC2pi
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#22_NonRESBGvnNC1pi
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#23_NonRESBGvnNC2pi
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#24_NonRESBGvbarpCC1pi
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#25_NonRESBGvbarpCC2pi
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#26_NonRESBGvbarpNC1pi
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#27_NonRESBGvbarpNC2pi
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#28_NonRESBGvbarnCC1pi
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#29_NonRESBGvbarnCC2pi
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#30_NonRESBGvbarnNC1pi
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#31_NonRESBGvbarnNC2pi
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#32_RDecBR1gamma
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#33_RDecBR1eta
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#34_NormCCCOH
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#35_NormNCCOH
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#36_AhtBY
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#37_BhtBY
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#38_CV1uBY
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#39_CV2uBY
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#40_MFP_pi
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#41_FrCEx_pi
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#42_FrInel_pi
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#43_FrAbs_pi
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#44_FrPiProd_pi
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#45_MFP_N
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#46_FrCEx_N
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#47_FrInel_N
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#48_FrAbs_N
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#49_FrPiProd_N
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Cross section Systematics/#50_Theta_Delta2Npi
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Flux Systematics/#0_Beam_shift_x_p1mm
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Flux Systematics/#1_Beam_shift_y_p1mm
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Flux Systematics/#2_Beam_spot_1_7mm
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Flux Systematics/#3_Horn1_x_p3mm
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Flux Systematics/#4_Horn1_y_p3mm
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Flux Systematics/#5_Horn2_x_p3mm
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Flux Systematics/#6_Horn2_y_p3mm
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Flux Systematics/#7_Horn_p2kA
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Flux Systematics/#8_Horns_2mm_water
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Flux Systematics/#9_Target_z_p7mm
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Flux Systematics/#10_pca_0
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Flux Systematics/#11_pca_1
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Flux Systematics/#12_pca_2
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Flux Systematics/#13_pca_3
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Flux Systematics/#14_pca_4
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Flux Systematics/#15_pca_5
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Flux Systematics/#16_pca_6
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Flux Systematics/#17_pca_7
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Flux Systematics/#18_pca_8
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Flux Systematics/#19_pca_9
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Flux Systematics/#20_pca_10
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Flux Systematics/#21_pca_11
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Flux Systematics/#22_pca_12
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Flux Systematics/#23_pca_13
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Flux Systematics/#24_pca_14
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Detector Systematics/#0_detector_cathodeBend
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Detector Systematics/#1_detector_cohNoise
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Detector Systematics/#2_detector_gain
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Detector Systematics/#3_detector_intNoise
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Detector Systematics/#4_detector_recomod
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Detector Systematics/#5_detector_wireGap
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Detector Systematics/#6_detector_LTcryo
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: Detector Systematics/#7_detector_yznonunif
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: G4 Proton Fate
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: G4 Piplus Fate
+2026.12.27 18:40:34 [32m INFO[0m [90mDialCollection[0m: DialCollection: G4 Piminus Fate
+
+2026.12.27 18:40:34 [32m INFO[0m [90mFitterEngine[0m: Convergence monitor will be refreshed every 50000ms.
+2026.12.27 18:40:34 [33m WARN[0m [90mFitterEngine[0m: FitterEngine configured.
+2026.12.27 18:40:34 [33m WARN[0m [90mLikelihoodInterface[0m: Initializing LikelihoodInterface...
+2026.12.27 18:40:34 [32m INFO[0m [90mDatasetDefinition[0m: Initializing dataset: "ICARUSNuMI_1mu1pi"
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi/Asimov
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi/Asimov
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi/DecreasedRESEvents
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi/DetLTCryoSystFD
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi/FakeDataFromMC
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi/IncQEDecRESSameTotEvents
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi/IncRESDecDISSameTotEvents
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi/IncreasedDISEvents
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi/IncreasedQEEvents
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi/IncreasedRESEvents
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi/LQCDZExpFitFD
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi/LowQ2SuppressionFD
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi/MINERvAZExpFitFD
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi/ScaledLowerPmu1
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi/ScaledLowerPmu2
+2026.12.27 18:40:34 [32m INFO[0m [90mDatasetDefinition[0m: Initializing dataset: "ICARUSNuMI_1mu1pi_SB1muNp"
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi_SB1muNp/Asimov
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi_SB1muNp/Asimov
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi_SB1muNp/DecreasedRESEventsSB1
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi_SB1muNp/DetLTCryoSystFDSB1
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi_SB1muNp/FakeDataFromSBNp0piMC
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi_SB1muNp/IncQEDecRESSameTotEventsSB1
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi_SB1muNp/IncRESDecDISSameTotEventsSB1
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi_SB1muNp/IncreasedDISEventsSB1
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi_SB1muNp/IncreasedQEEventsSB1
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi_SB1muNp/IncreasedRESEventsSB1
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi_SB1muNp/LQCDZExpFitFDSB1
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi_SB1muNp/LowQ2SuppressionFDSB1
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi_SB1muNp/MINERvAZExpFitFDSB1
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi_SB1muNp/ScaledLowerPmu1SB1
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi_SB1muNp/ScaledLowerPmu2SB1
+2026.12.27 18:40:34 [32m INFO[0m [90mDatasetDefinition[0m: Initializing dataset: "ICARUSNuMI_1mu1pi_SBCCOther"
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi_SBCCOther/Asimov
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi_SBCCOther/Asimov
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi_SBCCOther/DecreasedRESEventsSB2
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi_SBCCOther/DetLTCryoSystFDSB2
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi_SBCCOther/FakeDataFromSBOtherMC
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi_SBCCOther/IncQEDecRESSameTotEventsSB2
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi_SBCCOther/IncRESDecDISSameTotEventsSB2
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi_SBCCOther/IncreasedDISEventsSB2
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi_SBCCOther/IncreasedQEEventsSB2
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi_SBCCOther/IncreasedRESEventsSB2
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi_SBCCOther/LQCDZExpFitFDSB2
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi_SBCCOther/LowQ2SuppressionFDSB2
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi_SBCCOther/MINERvAZExpFitFDSB2
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi_SBCCOther/ScaledLowerPmu1SB2
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Initialized data dispenser: ICARUSNuMI_1mu1pi_SBCCOther/ScaledLowerPmu2SB2
+2026.12.27 18:40:34 [33m WARN[0m [90mPropagator[0m: Propagator::initializeImpl()
+2026.12.27 18:40:34 [32m INFO[0m [90mParametersManager[0m: 4 enabled parameters in Template Parameter TruePionP
+2026.12.27 18:40:34 [32m INFO[0m [90mParameterSet[0m: Stripping the matrix from fixed/disabled parameters...
+2026.12.27 18:40:34 [32m INFO[0m [90mParameterSet[0m: 51 effective parameters were defined in set: Cross section Systematics
+2026.12.27 18:40:34 [32m INFO[0m [90mParameterSet[0m: 51 effective parameters were defined in set: Cross section Systematics
+2026.12.27 18:40:34 [33m WARN[0m [90mParameterSet[0m: Computing inverse of the stripped covariance matrix: 51x51
+2026.12.27 18:40:34 [32m INFO[0m [90mParametersManager[0m: 51 enabled parameters in Cross section Systematics
+2026.12.27 18:40:34 [32m INFO[0m [90mParameterSet[0m: Stripping the matrix from fixed/disabled parameters...
+2026.12.27 18:40:34 [32m INFO[0m [90mParameterSet[0m: 25 effective parameters were defined in set: Flux Systematics
+2026.12.27 18:40:34 [32m INFO[0m [90mParameterSet[0m: 25 effective parameters were defined in set: Flux Systematics
+2026.12.27 18:40:34 [33m WARN[0m [90mParameterSet[0m: Computing inverse of the stripped covariance matrix: 25x25
+2026.12.27 18:40:34 [32m INFO[0m [90mParametersManager[0m: 25 enabled parameters in Flux Systematics
+2026.12.27 18:40:34 [32m INFO[0m [90mParameterSet[0m: Stripping the matrix from fixed/disabled parameters...
+2026.12.27 18:40:34 [32m INFO[0m [90mParameterSet[0m: 8 effective parameters were defined in set: Detector Systematics
+2026.12.27 18:40:34 [32m INFO[0m [90mParameterSet[0m: 8 effective parameters were defined in set: Detector Systematics
+2026.12.27 18:40:34 [33m WARN[0m [90mParameterSet[0m: Computing inverse of the stripped covariance matrix: 8x8
+2026.12.27 18:40:34 [32m INFO[0m [90mParametersManager[0m: 8 enabled parameters in Detector Systematics
+2026.12.27 18:40:34 [32m INFO[0m [90mParameterSet[0m: Stripping the matrix from fixed/disabled parameters...
+2026.12.27 18:40:34 [32m INFO[0m [90mParameterSet[0m: 6 effective parameters were defined in set: G4 Proton Fate
+2026.12.27 18:40:34 [32m INFO[0m [90mParameterSet[0m: 6 effective parameters were defined in set: G4 Proton Fate
+2026.12.27 18:40:34 [33m WARN[0m [90mParameterSet[0m: Decomposing the stripped covariance matrix...
+2026.12.27 18:40:34 [32m INFO[0m [90mParameterSet[0m: Covariance eigen values are between 9.10955e-13 and 0.00160278
+2026.12.27 18:40:34 [33m WARN[0m [90mParameterSet[0m: Eigen decomposition with 6 / 6 vectors
+2026.12.27 18:40:34 [32m INFO[0m [90mParametersManager[0m: 6 enabled parameters in G4 Proton Fate
+2026.12.27 18:40:34 [32m INFO[0m [90mParameterSet[0m: Stripping the matrix from fixed/disabled parameters...
+2026.12.27 18:40:34 [32m INFO[0m [90mParameterSet[0m: 6 effective parameters were defined in set: G4 Piplus Fate
+2026.12.27 18:40:34 [32m INFO[0m [90mParameterSet[0m: 6 effective parameters were defined in set: G4 Piplus Fate
+2026.12.27 18:40:34 [33m WARN[0m [90mParameterSet[0m: Decomposing the stripped covariance matrix...
+2026.12.27 18:40:34 [32m INFO[0m [90mParameterSet[0m: Covariance eigen values are between 4.87882e-08 and 0.00113946
+2026.12.27 18:40:34 [33m WARN[0m [90mParameterSet[0m: Eigen decomposition with 6 / 6 vectors
+2026.12.27 18:40:34 [32m INFO[0m [90mParametersManager[0m: 6 enabled parameters in G4 Piplus Fate
+2026.12.27 18:40:34 [32m INFO[0m [90mParameterSet[0m: Stripping the matrix from fixed/disabled parameters...
+2026.12.27 18:40:34 [32m INFO[0m [90mParameterSet[0m: 4 effective parameters were defined in set: G4 Piminus Fate
+2026.12.27 18:40:34 [32m INFO[0m [90mParameterSet[0m: 4 effective parameters were defined in set: G4 Piminus Fate
+2026.12.27 18:40:34 [33m WARN[0m [90mParameterSet[0m: Decomposing the stripped covariance matrix...
+2026.12.27 18:40:34 [32m INFO[0m [90mParameterSet[0m: Covariance eigen values are between 8.43404e-06 and 0.000607378
+2026.12.27 18:40:34 [33m WARN[0m [90mParameterSet[0m: Eigen decomposition with 4 / 4 vectors
+2026.12.27 18:40:34 [32m INFO[0m [90mParametersManager[0m: 4 enabled parameters in G4 Piminus Fate
+2026.12.27 18:40:34 [32m INFO[0m [90mParametersManager[0m: Total number of parameters: 104
+2026.12.27 18:40:34 [32m INFO[0m [90mParametersManager[0m: Building global covariance matrix (104x104)
+2026.12.27 18:40:34 [33m WARN[0m [90mPlotGenerator[0m: PlotGenerator::initializeImpl()
+
+2026.12.27 18:40:34 [32m INFO[0m [90mLikelihoodInterface[0m: Loading model...
+2026.12.27 18:40:34 [32m INFO[0m [90mLikelihoodInterface[0m: Loading datasets...
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Loading dataset: ICARUSNuMI_1mu1pi/Asimov
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Fetching samples to fill...
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Performing event selection...
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Event selection...
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Opening ROOT files containing events...
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m:   /exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Will read 3546 event entries.
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Defining selection formulas...
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Read from disk: 0.000000 (0.000000/s) / CPU efficiency:  72%
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Performing event selection on ICARUSNuMI_1mu1pi/Asimov...   0% (    1 it/s)
+[2F[1K2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Read from disk: 0.000000 (0.000000/s) / CPU efficiency:   0%
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Performing event selection on ICARUSNuMI_1mu1pi/Asimov... 100% (1181K it/s)
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Merging thread results...
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Freeing up thread buffers...
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Events passing selection cuts:
+┌──────────────────┬───────────────┬─────────────┐
+│           Sample │ Selection Cut │ # of events │
+├──────────────────┼───────────────┼─────────────┤
+│ signal_RecoPionP │               │        3546 │
+│            Total │               │        3546 │
+└──────────────────┴───────────────┴─────────────┘
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Poll every objects for requested variables...
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Selecting dial collections...
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: DialCollection requests for indexing: { "IsSignal", "TruePiMom", "IsData", "ZExpA1CCQE", "ZExpA2CCQE", "ZExpA3CCQE", "ZExpA4CCQE", "VecFFCCQEshape", "RPA_CCQE", "CoulombCCQE", "NormCCMEC", "NormNCMEC", "DecayAngMEC", "MaNCEL", "EtaNCEL", "MaCCRES", "MvCCRES", "MaNCRES", "MvNCRES", "NonRESBGvpCC1pi", "NonRESBGvpCC2pi", "NonRESBGvpNC1pi", "NonRESBGvpNC2pi", "NonRESBGvnCC1pi", "NonRESBGvnCC2pi", "NonRESBGvnNC1pi", "NonRESBGvnNC2pi", "NonRESBGvbarpCC1pi", "NonRESBGvbarpCC2pi", "NonRESBGvbarpNC1pi", "NonRESBGvbarpNC2pi", "NonRESBGvbarnCC1pi", "NonRESBGvbarnCC2pi", "NonRESBGvbarnNC1pi", "NonRESBGvbarnNC2pi", "RDecBR1gamma", "RDecBR1eta", "NormCCCOH", "NormNCCOH", "AhtBY", "BhtBY", "CV1uBY", "CV2uBY", "MFP_pi", "FrCEx_pi", "FrInel_pi", "FrAbs_pi", "FrPiProd_pi", "MFP_N", "FrCEx_N", "FrInel_N", "FrAbs_N", "FrPiProd_N", "Theta_Delta2Npi", "Beam_shift_x_p1mm", "Beam_shift_y_p1mm", "Beam_spot_1_7mm", "Horn1_x_p3mm", "Horn1_y_p3mm", "Horn2_x_p3mm", "Horn2_y_p3mm", "Horn_p2kA", "Horns_2mm_water", "Target_z_p7mm", "pca_0", "pca_1", "pca_2", "pca_3", "pca_4", "pca_5", "pca_6", "pca_7", "pca_8", "pca_9", "pca_10", "pca_11", "pca_12", "pca_13", "pca_14", "detector_cathodeBend_muonprimtrkp", "detector_cohNoise_muonprimtrkp", "detector_gain_muonprimtrkp", "detector_intNoise_muonprimtrkp", "detector_recomod_muonprimtrkp", "detector_wireGap_muonprimtrkp", "detector_LTcryo_muonprimtrkp", "detector_yznonunif_muonprimtrkp", "TrueLeadProtonMomG4", "TrueNProtonG4", "TrueLeadPiPMomG4", "TrueNPiPG4", "TrueLeadPiMMomG4", "TrueNPiMG4" }
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Samples variable request for indexing: { "RecoPiMom", "RecoMuMom" }
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: PlotGenerator variable request for storage: { "IsSignal" }
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Additional var requests for storage:{ }
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Vars requested for indexing: { "IsSignal", "TruePiMom", "IsData", "ZExpA1CCQE", "ZExpA2CCQE", "ZExpA3CCQE", "ZExpA4CCQE", "VecFFCCQEshape", "RPA_CCQE", "CoulombCCQE", "NormCCMEC", "NormNCMEC", "DecayAngMEC", "MaNCEL", "EtaNCEL", "MaCCRES", "MvCCRES", "MaNCRES", "MvNCRES", "NonRESBGvpCC1pi", "NonRESBGvpCC2pi", "NonRESBGvpNC1pi", "NonRESBGvpNC2pi", "NonRESBGvnCC1pi", "NonRESBGvnCC2pi", "NonRESBGvnNC1pi", "NonRESBGvnNC2pi", "NonRESBGvbarpCC1pi", "NonRESBGvbarpCC2pi", "NonRESBGvbarpNC1pi", "NonRESBGvbarpNC2pi", "NonRESBGvbarnCC1pi", "NonRESBGvbarnCC2pi", "NonRESBGvbarnNC1pi", "NonRESBGvbarnNC2pi", "RDecBR1gamma", "RDecBR1eta", "NormCCCOH", "NormNCCOH", "AhtBY", "BhtBY", "CV1uBY", "CV2uBY", "MFP_pi", "FrCEx_pi", "FrInel_pi", "FrAbs_pi", "FrPiProd_pi", "MFP_N", "FrCEx_N", "FrInel_N", "FrAbs_N", "FrPiProd_N", "Theta_Delta2Npi", "Beam_shift_x_p1mm", "Beam_shift_y_p1mm", "Beam_spot_1_7mm", "Horn1_x_p3mm", "Horn1_y_p3mm", "Horn2_x_p3mm", "Horn2_y_p3mm", "Horn_p2kA", "Horns_2mm_water", "Target_z_p7mm", "pca_0", "pca_1", "pca_2", "pca_3", "pca_4", "pca_5", "pca_6", "pca_7", "pca_8", "pca_9", "pca_10", "pca_11", "pca_12", "pca_13", "pca_14", "detector_cathodeBend_muonprimtrkp", "detector_cohNoise_muonprimtrkp", "detector_gain_muonprimtrkp", "detector_intNoise_muonprimtrkp", "detector_recomod_muonprimtrkp", "detector_wireGap_muonprimtrkp", "detector_LTcryo_muonprimtrkp", "detector_yznonunif_muonprimtrkp", "TrueLeadProtonMomG4", "TrueNProtonG4", "TrueLeadPiPMomG4", "TrueNPiPG4", "TrueLeadPiMMomG4", "TrueNPiMG4", "RecoPiMom", "RecoMuMom" }
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Vars requested for storage: { "IsSignal" }
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Pre-allocating memory...
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Reserving event memory...
+2026.12.27 18:40:34 [32m INFO[0m [90mSample[0m: Creating 3546 event slots for sample:signal_RecoPionP
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Filling var index cache for bin edges...
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Creating slots for event-by-event dials...
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#0_ZExpA1CCQE: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#1_ZExpA2CCQE: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#2_ZExpA3CCQE: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#3_ZExpA4CCQE: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#4_VecFFCCQEshape: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#5_RPA_CCQE: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#6_CoulombCCQE: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#7_NormCCMEC: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#8_NormNCMEC: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#9_DecayAngMEC: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#10_MaNCEL: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#11_EtaNCEL: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#12_MaCCRES: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#13_MvCCRES: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#14_MaNCRES: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#15_MvNCRES: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#16_NonRESBGvpCC1pi: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#17_NonRESBGvpCC2pi: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#18_NonRESBGvpNC1pi: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#19_NonRESBGvpNC2pi: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#20_NonRESBGvnCC1pi: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#21_NonRESBGvnCC2pi: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#22_NonRESBGvnNC1pi: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#23_NonRESBGvnNC2pi: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#24_NonRESBGvbarpCC1pi: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#25_NonRESBGvbarpCC2pi: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#26_NonRESBGvbarpNC1pi: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#27_NonRESBGvbarpNC2pi: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#28_NonRESBGvbarnCC1pi: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#29_NonRESBGvbarnCC2pi: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#30_NonRESBGvbarnNC1pi: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#31_NonRESBGvbarnNC2pi: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#32_RDecBR1gamma: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#33_RDecBR1eta: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#34_NormCCCOH: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#35_NormNCCOH: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#36_AhtBY: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#37_BhtBY: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#38_CV1uBY: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#39_CV2uBY: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#40_MFP_pi: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#41_FrCEx_pi: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#42_FrInel_pi: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#43_FrAbs_pi: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#44_FrPiProd_pi: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#45_MFP_N: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#46_FrCEx_N: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#47_FrInel_N: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#48_FrAbs_N: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#49_FrPiProd_N: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Cross section Systematics/#50_Theta_Delta2Npi: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Flux Systematics/#0_Beam_shift_x_p1mm: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Flux Systematics/#1_Beam_shift_y_p1mm: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Flux Systematics/#2_Beam_spot_1_7mm: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Flux Systematics/#3_Horn1_x_p3mm: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Flux Systematics/#4_Horn1_y_p3mm: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Flux Systematics/#5_Horn2_x_p3mm: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Flux Systematics/#6_Horn2_y_p3mm: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Flux Systematics/#7_Horn_p2kA: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Flux Systematics/#8_Horns_2mm_water: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Flux Systematics/#9_Target_z_p7mm: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Flux Systematics/#10_pca_0: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Flux Systematics/#11_pca_1: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Flux Systematics/#12_pca_2: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Flux Systematics/#13_pca_3: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Flux Systematics/#14_pca_4: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Flux Systematics/#15_pca_5: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Flux Systematics/#16_pca_6: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Flux Systematics/#17_pca_7: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Flux Systematics/#18_pca_8: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Flux Systematics/#19_pca_9: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Flux Systematics/#20_pca_10: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Flux Systematics/#21_pca_11: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Flux Systematics/#22_pca_12: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Flux Systematics/#23_pca_13: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Flux Systematics/#24_pca_14: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Detector Systematics/#0_detector_cathodeBend: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Detector Systematics/#1_detector_cohNoise: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Detector Systematics/#2_detector_gain: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Detector Systematics/#3_detector_intNoise: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Detector Systematics/#4_detector_recomod: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Detector Systematics/#5_detector_wireGap: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Detector Systematics/#6_detector_LTcryo: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m:   Detector Systematics/#7_detector_yznonunif: adding 3546 (was 0) Spline slots
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Creating 3546 event cache slots.
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Reading dataset and loading...
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Nominal weight: "(FluxCVWeight)"
+2026.12.27 18:40:34 [33m WARN[0m [90mDataDispenser[0m: Loading and indexing...
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Feeding event variables with:
+┌───────────────────────────────────┬────────────────────────────────────────────────┐
+│                          Variable │                                       LeafForm │
+├───────────────────────────────────┼────────────────────────────────────────────────┤
+│                            IsData │                                   IsData/Int_t │
+│                          [44mIsSignal[0m │                                 [44mIsSignal/Int_t[0m │
+│                         RecoMuMom │                             RecoMuMom/Double_t │
+│                         RecoPiMom │                             RecoPiMom/Double_t │
+│                  TrueLeadPiMMomG4 │                      TrueLeadPiMMomG4/Double_t │
+│                  TrueLeadPiPMomG4 │                      TrueLeadPiPMomG4/Double_t │
+│               TrueLeadProtonMomG4 │                   TrueLeadProtonMomG4/Double_t │
+│                        TrueNPiMG4 │                            TrueNPiMG4/Double_t │
+│                        TrueNPiPG4 │                            TrueNPiPG4/Double_t │
+│                     TrueNProtonG4 │                         TrueNProtonG4/Double_t │
+│                         TruePiMom │                             TruePiMom/Double_t │
+│                             [45mAhtBY[0m │                             [45mAhtBY/TClonesArray[0m │
+│                 [45mBeam_shift_x_p1mm[0m │                 [45mBeam_shift_x_p1mm/TClonesArray[0m │
+│                 [45mBeam_shift_y_p1mm[0m │                 [45mBeam_shift_y_p1mm/TClonesArray[0m │
+│                   [45mBeam_spot_1_7mm[0m │                   [45mBeam_spot_1_7mm/TClonesArray[0m │
+│                             [45mBhtBY[0m │                             [45mBhtBY/TClonesArray[0m │
+│                            [45mCV1uBY[0m │                            [45mCV1uBY/TClonesArray[0m │
+│                            [45mCV2uBY[0m │                            [45mCV2uBY/TClonesArray[0m │
+│                       [45mCoulombCCQE[0m │                       [45mCoulombCCQE/TClonesArray[0m │
+│                       [45mDecayAngMEC[0m │                       [45mDecayAngMEC/TClonesArray[0m │
+│                           [45mEtaNCEL[0m │                           [45mEtaNCEL/TClonesArray[0m │
+│                           [45mFrAbs_N[0m │                           [45mFrAbs_N/TClonesArray[0m │
+│                          [45mFrAbs_pi[0m │                          [45mFrAbs_pi/TClonesArray[0m │
+│                           [45mFrCEx_N[0m │                           [45mFrCEx_N/TClonesArray[0m │
+│                          [45mFrCEx_pi[0m │                          [45mFrCEx_pi/TClonesArray[0m │
+│                          [45mFrInel_N[0m │                          [45mFrInel_N/TClonesArray[0m │
+│                         [45mFrInel_pi[0m │                         [45mFrInel_pi/TClonesArray[0m │
+│                        [45mFrPiProd_N[0m │                        [45mFrPiProd_N/TClonesArray[0m │
+│                       [45mFrPiProd_pi[0m │                       [45mFrPiProd_pi/TClonesArray[0m │
+│                      [45mHorn1_x_p3mm[0m │                      [45mHorn1_x_p3mm/TClonesArray[0m │
+│                      [45mHorn1_y_p3mm[0m │                      [45mHorn1_y_p3mm/TClonesArray[0m │
+│                      [45mHorn2_x_p3mm[0m │                      [45mHorn2_x_p3mm/TClonesArray[0m │
+│                      [45mHorn2_y_p3mm[0m │                      [45mHorn2_y_p3mm/TClonesArray[0m │
+│                         [45mHorn_p2kA[0m │                         [45mHorn_p2kA/TClonesArray[0m │
+│                   [45mHorns_2mm_water[0m │                   [45mHorns_2mm_water/TClonesArray[0m │
+│                             [45mMFP_N[0m │                             [45mMFP_N/TClonesArray[0m │
+│                            [45mMFP_pi[0m │                            [45mMFP_pi/TClonesArray[0m │
+│                           [45mMaCCRES[0m │                           [45mMaCCRES/TClonesArray[0m │
+│                            [45mMaNCEL[0m │                            [45mMaNCEL/TClonesArray[0m │
+│                           [45mMaNCRES[0m │                           [45mMaNCRES/TClonesArray[0m │
+│                           [45mMvCCRES[0m │                           [45mMvCCRES/TClonesArray[0m │
+│                           [45mMvNCRES[0m │                           [45mMvNCRES/TClonesArray[0m │
+│                [45mNonRESBGvbarnCC1pi[0m │                [45mNonRESBGvbarnCC1pi/TClonesArray[0m │
+│                [45mNonRESBGvbarnCC2pi[0m │                [45mNonRESBGvbarnCC2pi/TClonesArray[0m │
+│                [45mNonRESBGvbarnNC1pi[0m │                [45mNonRESBGvbarnNC1pi/TClonesArray[0m │
+│                [45mNonRESBGvbarnNC2pi[0m │                [45mNonRESBGvbarnNC2pi/TClonesArray[0m │
+│                [45mNonRESBGvbarpCC1pi[0m │                [45mNonRESBGvbarpCC1pi/TClonesArray[0m │
+│                [45mNonRESBGvbarpCC2pi[0m │                [45mNonRESBGvbarpCC2pi/TClonesArray[0m │
+│                [45mNonRESBGvbarpNC1pi[0m │                [45mNonRESBGvbarpNC1pi/TClonesArray[0m │
+│                [45mNonRESBGvbarpNC2pi[0m │                [45mNonRESBGvbarpNC2pi/TClonesArray[0m │
+│                   [45mNonRESBGvnCC1pi[0m │                   [45mNonRESBGvnCC1pi/TClonesArray[0m │
+│                   [45mNonRESBGvnCC2pi[0m │                   [45mNonRESBGvnCC2pi/TClonesArray[0m │
+│                   [45mNonRESBGvnNC1pi[0m │                   [45mNonRESBGvnNC1pi/TClonesArray[0m │
+│                   [45mNonRESBGvnNC2pi[0m │                   [45mNonRESBGvnNC2pi/TClonesArray[0m │
+│                   [45mNonRESBGvpCC1pi[0m │                   [45mNonRESBGvpCC1pi/TClonesArray[0m │
+│                   [45mNonRESBGvpCC2pi[0m │                   [45mNonRESBGvpCC2pi/TClonesArray[0m │
+│                   [45mNonRESBGvpNC1pi[0m │                   [45mNonRESBGvpNC1pi/TClonesArray[0m │
+│                   [45mNonRESBGvpNC2pi[0m │                   [45mNonRESBGvpNC2pi/TClonesArray[0m │
+│                         [45mNormCCCOH[0m │                         [45mNormCCCOH/TClonesArray[0m │
+│                         [45mNormCCMEC[0m │                         [45mNormCCMEC/TClonesArray[0m │
+│                         [45mNormNCCOH[0m │                         [45mNormNCCOH/TClonesArray[0m │
+│                         [45mNormNCMEC[0m │                         [45mNormNCMEC/TClonesArray[0m │
+│                        [45mRDecBR1eta[0m │                        [45mRDecBR1eta/TClonesArray[0m │
+│                      [45mRDecBR1gamma[0m │                      [45mRDecBR1gamma/TClonesArray[0m │
+│                          [45mRPA_CCQE[0m │                          [45mRPA_CCQE/TClonesArray[0m │
+│                     [45mTarget_z_p7mm[0m │                     [45mTarget_z_p7mm/TClonesArray[0m │
+│                   [45mTheta_Delta2Npi[0m │                   [45mTheta_Delta2Npi/TClonesArray[0m │
+│                    [45mVecFFCCQEshape[0m │                    [45mVecFFCCQEshape/TClonesArray[0m │
+│                        [45mZExpA1CCQE[0m │                        [45mZExpA1CCQE/TClonesArray[0m │
+│                        [45mZExpA2CCQE[0m │                        [45mZExpA2CCQE/TClonesArray[0m │
+│                        [45mZExpA3CCQE[0m │                        [45mZExpA3CCQE/TClonesArray[0m │
+│                        [45mZExpA4CCQE[0m │                        [45mZExpA4CCQE/TClonesArray[0m │
+│      [45mdetector_LTcryo_muonprimtrkp[0m │      [45mdetector_LTcryo_muonprimtrkp/TClonesArray[0m │
+│ [45mdetector_cathodeBend_muonprimtrkp[0m │ [45mdetector_cathodeBend_muonprimtrkp/TClonesArray[0m │
+│    [45mdetector_cohNoise_muonprimtrkp[0m │    [45mdetector_cohNoise_muonprimtrkp/TClonesArray[0m │
+│        [45mdetector_gain_muonprimtrkp[0m │        [45mdetector_gain_muonprimtrkp/TClonesArray[0m │
+│    [45mdetector_intNoise_muonprimtrkp[0m │    [45mdetector_intNoise_muonprimtrkp/TClonesArray[0m │
+│     [45mdetector_recomod_muonprimtrkp[0m │     [45mdetector_recomod_muonprimtrkp/TClonesArray[0m │
+│     [45mdetector_wireGap_muonprimtrkp[0m │     [45mdetector_wireGap_muonprimtrkp/TClonesArray[0m │
+│   [45mdetector_yznonunif_muonprimtrkp[0m │   [45mdetector_yznonunif_muonprimtrkp/TClonesArray[0m │
+│                             [45mpca_0[0m │                             [45mpca_0/TClonesArray[0m │
+│                             [45mpca_1[0m │                             [45mpca_1/TClonesArray[0m │
+│                            [45mpca_10[0m │                            [45mpca_10/TClonesArray[0m │
+│                            [45mpca_11[0m │                            [45mpca_11/TClonesArray[0m │
+│                            [45mpca_12[0m │                            [45mpca_12/TClonesArray[0m │
+│                            [45mpca_13[0m │                            [45mpca_13/TClonesArray[0m │
+│                            [45mpca_14[0m │                            [45mpca_14/TClonesArray[0m │
+│                             [45mpca_2[0m │                             [45mpca_2/TClonesArray[0m │
+│                             [45mpca_3[0m │                             [45mpca_3/TClonesArray[0m │
+│                             [45mpca_4[0m │                             [45mpca_4/TClonesArray[0m │
+│                             [45mpca_5[0m │                             [45mpca_5/TClonesArray[0m │
+│                             [45mpca_6[0m │                             [45mpca_6/TClonesArray[0m │
+│                             [45mpca_7[0m │                             [45mpca_7/TClonesArray[0m │
+│                             [45mpca_8[0m │                             [45mpca_8/TClonesArray[0m │
+│                             [45mpca_9[0m │                             [45mpca_9/TClonesArray[0m │
+└───────────────────────────────────┴────────────────────────────────────────────────┘
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: [44m      [0m -> Variables stored in RAM
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: [45m      [0m -> Dials stored in RAM
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 0.000000 (  -nanPB/s) / CPU efficiency: 100% / RAM: 273.436MB
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...   0% (    0 it/s)
+[2F[1K2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 2.04152M (61.8644M/s) / CPU efficiency: 133% / RAM: 279.22MB
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...   2% ( 2454 it/s)
+[2F[1K2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 4.18386M (64.9194M/s) / CPU efficiency: 100% / RAM: 288.42MB
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...   5% ( 2575 it/s)
+[2F[1K2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 6.57824M (72.557MB/s) / CPU efficiency:  75% / RAM: 288.616MB
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...   7% ( 2878 it/s)
+[2F[1K2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 8.92222M (71.0295M/s) / CPU efficiency: 100% / RAM: 289.348MB
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...  10% ( 2818 it/s)
+[2F[1K2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 11.1906M (68.7382M/s) / CPU efficiency: 133% / RAM: 290.188MB
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...  13% ( 2727 it/s)
+[2F[1K2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 13.5598M (71.7932M/s) / CPU efficiency:  75% / RAM: 291.112MB
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...  15% ( 2848 it/s)
+[2F[1K2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 15.8533M (69.5019M/s) / CPU efficiency: 100% / RAM: 291.968MB
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...  18% ( 2757 it/s)
+[2F[1K2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 18.2225M (71.7932M/s) / CPU efficiency: 133% / RAM: 293.164MB
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...  20% ( 2848 it/s)
+[2F[1K2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 20.6169M (72.557MB/s) / CPU efficiency:  75% / RAM: 293.8MB
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...  23% ( 2878 it/s)
+[2F[1K2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 22.9356M (70.2657M/s) / CPU efficiency: 100% / RAM: 294.564MB
+2026.12.27 18:40:34 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...  26% ( 2787 it/s)
+[2F[1K2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 25.078MB (64.9194M/s) / CPU efficiency: 100% / RAM: 295.368MB
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...  28% ( 2575 it/s)
+[2F[1K2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 27.422MB (71.0295M/s) / CPU efficiency: 100% / RAM: 296.328MB
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...  31% ( 2818 it/s)
+[2F[1K2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 29.8415M (73.3207M/s) / CPU efficiency: 100% / RAM: 297.232MB
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...  33% ( 2909 it/s)
+[2F[1K2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 32.1351M (69.5019M/s) / CPU efficiency: 100% / RAM: 298.108MB
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...  36% ( 2757 it/s)
+[2F[1K2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 34.4791M (71.0295M/s) / CPU efficiency: 100% / RAM: 299.012MB
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...  39% ( 2818 it/s)
+[2F[1K2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 36.9239M (74.0845M/s) / CPU efficiency: 100% / RAM: 299.9MB
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...  41% ( 2939 it/s)
+[2F[1K2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 39.1166M (66.4469M/s) / CPU efficiency: 100% / RAM: 300.728MB
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...  44% ( 2636 it/s)
+[2F[1K2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 41.4102M (69.5019M/s) / CPU efficiency:  75% / RAM: 301.62MB
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...  46% ( 2757 it/s)
+[2F[1K2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 43.855MB (71.9055M/s) / CPU efficiency: 133% / RAM: 302.54MB
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...  49% ( 2852 it/s)
+[2F[1K2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 46.2997M (74.0845M/s) / CPU efficiency: 100% / RAM: 303.46MB
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...  52% ( 2939 it/s)
+[2F[1K2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 48.5933M (69.5019M/s) / CPU efficiency:  75% / RAM: 304.772MB
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...  54% ( 2757 it/s)
+[2F[1K2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 51.0129M (73.3207M/s) / CPU efficiency: 133% / RAM: 305.228MB
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...  57% ( 2909 it/s)
+[2F[1K2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 53.3065M (67.4578M/s) / CPU efficiency:  75% / RAM: 306.336MB
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...  60% ( 2676 it/s)
+[2F[1K2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 55.7765M (74.8482M/s) / CPU efficiency: 100% / RAM: 306.932MB
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...  62% ( 2969 it/s)
+[2F[1K2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 58.2464M (74.8482M/s) / CPU efficiency: 133% / RAM: 307.948MB
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...  65% ( 2969 it/s)
+[2F[1K2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 60.5652M (70.2657M/s) / CPU efficiency: 133% / RAM: 308.772MB
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...  68% ( 2787 it/s)
+[2F[1K2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 62.9344M (71.7932M/s) / CPU efficiency:  75% / RAM: 309.736MB
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...  70% ( 2848 it/s)
+[2F[1K2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 65.354MB (73.3207M/s) / CPU efficiency: 100% / RAM: 310.56MB
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...  73% ( 2909 it/s)
+[2F[1K2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 67.5467M (66.4469M/s) / CPU efficiency: 100% / RAM: 311.38MB
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...  76% ( 2636 it/s)
+[2F[1K2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 69.9915M (74.0845M/s) / CPU efficiency: 100% / RAM: 312.372MB
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...  78% ( 2939 it/s)
+[2F[1K2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 72.3355M (68.9404M/s) / CPU efficiency: 100% / RAM: 313.176MB
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...  81% ( 2735 it/s)
+[2F[1K2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 74.7803M (74.0845M/s) / CPU efficiency:  75% / RAM: 314.108MB
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...  84% ( 2939 it/s)
+[2F[1K2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 77.099MB (70.2657M/s) / CPU efficiency: 100% / RAM: 314.968MB
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...  86% ( 2787 it/s)
+[2F[1K2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 79.5438M (74.0845M/s) / CPU efficiency: 133% / RAM: 316.128MB
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...  89% ( 2939 it/s)
+[2F[1K2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 81.7618M (67.2107M/s) / CPU efficiency:  75% / RAM: 316.64MB
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...  91% ( 2666 it/s)
+[2F[1K2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 84.131MB (71.7932M/s) / CPU efficiency: 100% / RAM: 317.532MB
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...  94% ( 2848 it/s)
+[2F[1K2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 86.6009M (74.8482M/s) / CPU efficiency: 100% / RAM: 318.564MB
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing...  97% ( 2969 it/s)
+[2F[1K2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Reading from disk: 88.9449M (71.0295M/s) / CPU efficiency: 100% / RAM: 319.404MB
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Loading and indexing... 100% ( 2818 it/s)
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Shrinking lists...
+2026.12.27 18:40:35 [32m INFO[0m [90mSample[0m: signal_RecoPionP: shrinking event list from 3546 to 3546...
+2026.12.27 18:40:35 [33m WARN[0m [90mDataDispenser[0m: Loaded ICARUSNuMI_1mu1pi/Asimov
+2026.12.27 18:40:35 [33m WARN[0m [90mDataDispenser[0m: Loading dataset: ICARUSNuMI_1mu1pi_SB1muNp/Asimov
+2026.12.27 18:40:35 [33m WARN[0m [90mDataDispenser[0m: Fetching samples to fill...
+2026.12.27 18:40:35 [33m WARN[0m [90mDataDispenser[0m: Performing event selection...
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Event selection...
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Opening ROOT files containing events...
+2026.12.27 18:40:35 [33m WARN[0m [90mDataDispenser[0m:   /exp/icarus/data/users/yadav/1pi_evtsel_out/gundam_input/1pio_optvars_gundam_trees_newbdt_09costhmupicut_fullstat.root
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Will read 4695 event entries.
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Defining selection formulas...
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Read from disk: 0.000000 (0.000000/s) / CPU efficiency: 100%
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Performing event selection on ICARUSNuMI_1mu1pi_SB1muNp/Asimov...   0% (    0 it/s)
+[2F[1K2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Read from disk: 0.000000 (0.000000/s) / CPU efficiency: 100%
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Performing event selection on ICARUSNuMI_1mu1pi_SB1muNp/Asimov... 100% (1564K it/s)
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Merging thread results...
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Freeing up thread buffers...
+2026.12.27 18:40:35 [33m WARN[0m [90mDataDispenser[0m: Events passing selection cuts:
+┌─────────────────────────┬───────────────┬─────────────┐
+│                  Sample │ Selection Cut │ # of events │
+├─────────────────────────┼───────────────┼─────────────┤
+│ 1muNpsideband_RecoMuonP │               │        4695 │
+│                   Total │               │        4695 │
+└─────────────────────────┴───────────────┴─────────────┘
+2026.12.27 18:40:35 [33m WARN[0m [90mDataDispenser[0m: Poll every objects for requested variables...
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: Selecting dial collections...
+2026.12.27 18:40:35 [32m INFO[0m [90mDataDispenser[0m: DialCollection requests for indexing: { "IsSignal", "TruePiMom", "IsData", "ZExpA1CCQE", "ZExpA2CCQE", "ZExpA3CCQE", "ZExpA4CCQE", "VecFFCCQEshape", "RPA_CCQE", "CoulombCCQE", "NormCCMEC", "NormNCMEC", "DecayAngMEC", "MaNCEL", "EtaNCEL", "MaCCRES", "MvCCRES", "MaNCRES", "MvNCRES", "NonRESBGvpCC1pi", "NonRESBGvpCC2pi", "NonRESBGvpNC1pi", "NonRESBGvpNC2pi", "NonRESBGvnCC1pi", "NonRESBGvnCC2pi", "NonRESBGvnNC1pi", "NonRESBGvnNC2pi", "NonRESBGvbarpCC1pi", "NonRESBGvbarpCC2pi", "NonRESBGvbarpNC1pi", "NonRESBGvbarpNC2pi", "NonRESBGvbarnCC1pi", "NonRESBGvbarnCC2pi", "NonRESBGvbarnNC1pi", "NonRESBGvbarnNC2pi", "RDecBR1gamma", "RDecBR1eta", "NormCCCOH", "NormNCCOH", "AhtBY", "BhtBY", "CV1uBY", "CV2uBY", "MFP_pi", "FrCEx_pi", "FrInel_pi", "FrAbs_pi", "FrPiProd_pi", "MFP_N", "FrCEx_N", "FrInel_N", "FrAbs_N", "FrPiProd_N", "Theta_Delta2Npi", "Beam_shift_x_p1mm", "Beam_shift_y_p1mm", "Beam_spot_1_7mm", "Horn1_x_p3mm", "Horn1_y_p3mm", "Horn2_x_p3mm", "Horn2_y_p3mm", "Horn_p2kA", "Horns_2mm_water", "Target_z_p7mm", "pca_0", "pca_1", "pca_2", "pca_3", "pca_4", "pca_5", "pca_6", "pca_7", "pca_8", "pError in <TTreeFormula::Compile>:  Bad numerical expression : "RecoPiMom"
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  GenericToolbox::LeafCollection::parseExpressions(): "RecoPiMom" could not be parsed by the TTree
+Aborted (core dumped)

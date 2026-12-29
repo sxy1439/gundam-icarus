@@ -15,7 +15,7 @@ histogramsDefinition:
     splitVars: ["IsSignal"]
     useSampleBinning: true
     rescaleAsBinWidth: false
-    xTitle: "#Phi_{Adler} (deg.)"
+    xTitle: "raw bin index"
     yTitle: "Slices"
 
 canvasParameters:

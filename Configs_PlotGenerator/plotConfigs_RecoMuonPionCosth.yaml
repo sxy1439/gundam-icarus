@@ -15,7 +15,7 @@ histogramsDefinition:
     splitVars: ["IsSignal"]
     useSampleBinning: true
     rescaleAsBinWidth: false
-    xTitle: "cos{#theta_{#mu#pi}}"
+    xTitle: "raw bin index"
     yTitle: "Slices"
 
 canvasParameters:

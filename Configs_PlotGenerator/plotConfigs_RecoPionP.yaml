@@ -15,7 +15,7 @@ histogramsDefinition:
     splitVars: ["IsSignal"]
     useSampleBinning: true
     rescaleAsBinWidth: false
-    xTitle: "p_{#pi} (GeV/c)"
+    xTitle: "raw bin index"
     yTitle: "Slices"
 
 canvasParameters:
